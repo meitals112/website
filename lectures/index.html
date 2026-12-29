@@ -16,18 +16,19 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
     <style>
         :root {
             --bg: #fbfbf8;
             --ink: #0a0a09;
-            --muted: rgba(10, 10, 9, 0.62);
+            --muted: rgba(10, 10, 9, 0.6);
             --hairline: rgba(10, 10, 9, 0.14);
-            --paper: #f6f6f1;
             --mono: 'JetBrains Mono', monospace;
-            --sans: 'Heebo', 'Arial', sans-serif;
+            --sans: 'IBM Plex Sans Hebrew', 'Arial', sans-serif;
             --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+            --side: 232px;
+            --gap: 64px;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -42,20 +43,25 @@
             color: var(--ink);
             font-family: var(--sans);
             font-weight: 400;
-            font-size: 18px;
-            line-height: 1.65;
+            font-size: 17px;
+            line-height: 1.7;
             -webkit-font-smoothing: antialiased;
+            text-rendering: geometricPrecision;
         }
 
-        a { color: inherit; }
+        a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+        a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
         .label {
-            font-family: var(--mono);
+            font-family: var(--mono), var(--sans);
             font-size: 12px;
-            letter-spacing: .06em;
+            line-height: 1.4;
+            letter-spacing: .04em;
             text-transform: uppercase;
             color: var(--muted);
         }
+
+        .wrap { width: min(100%, 1120px); margin: 0 auto; padding-inline: 40px; }
 
         header {
             position: sticky;
@@ -66,80 +72,86 @@
             -webkit-backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--hairline);
         }
+        .bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 12px; }
+        .bar .name { font-weight: 500; font-size: 15px; text-decoration: none; }
+        .bar nav { display: flex; gap: 24px; }
+        .bar nav a { white-space: nowrap; font-size: 14px; text-decoration: none; padding: 10px 0; color: var(--muted); transition: color 200ms ease; }
+        @media (hover: hover) and (pointer: fine) { .bar nav a:hover { color: var(--ink); } }
 
-        .bar {
-            width: min(100%, 980px);
-            margin: 0 auto;
-            padding: 14px 24px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 16px;
-        }
-
-        .bar .name { font-weight: 500; font-size: 16px; text-decoration: none; }
-        .bar nav { display: flex; gap: 20px; align-items: center; }
-        .bar nav a { font-size: 15px; text-decoration: none; padding: 10px 0; }
-
-        main {
-            width: min(100%, 980px);
-            margin: 0 auto;
-            padding: 0 24px 96px;
-        }
-
-        .intro { padding: 72px 0 56px; border-bottom: 1px solid var(--hairline); }
+        /* intro */
+        .intro { padding-block: 96px 72px; }
         .intro h1 {
-            font-size: clamp(38px, 7vw, 68px);
-            font-weight: 700;
-            line-height: 1.08;
-            letter-spacing: -.02em;
-            margin: 14px 0 18px;
+            font-size: clamp(40px, 6.4vw, 84px);
+            font-weight: 300;
+            line-height: 1.04;
+            letter-spacing: -.025em;
+            margin: 18px 0 26px;
         }
-        .intro p { font-size: clamp(19px, 2.4vw, 23px); max-width: 34em; font-weight: 300; }
+        .intro p { font-size: clamp(18px, 1.9vw, 22px); line-height: 1.55; max-width: 30em; color: rgba(10,10,9,.78); }
 
-        .talk { padding: 64px 0; border-bottom: 1px solid var(--hairline); }
+        /* one talk = side column + body */
+        .talk {
+            display: grid;
+            grid-template-columns: var(--side) minmax(0, 1fr);
+            column-gap: var(--gap);
+            padding-block: 56px 72px;
+            border-top: 1px solid var(--ink);
+        }
+        .side { align-self: start; position: sticky; top: 84px; }
+        .side .label { margin-bottom: 18px; }
+        .side img { display: block; width: 100%; height: auto; }
+        .side .cap { font-size: 13px; line-height: 1.5; color: var(--muted); margin-top: 10px; }
+        .facts { margin-top: 22px; border-top: 1px solid var(--hairline); }
+        .facts div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--hairline); font-size: 14px; line-height: 1.45; }
+        .facts dt { color: var(--muted); }
+        .facts dd { text-align: left; }
+
         .talk h2 {
-            font-size: clamp(30px, 5vw, 46px);
-            font-weight: 700;
-            line-height: 1.12;
-            letter-spacing: -.015em;
-            margin: 10px 0 8px;
+            font-size: clamp(30px, 4.2vw, 52px);
+            font-weight: 400;
+            line-height: 1.1;
+            letter-spacing: -.02em;
         }
-        .talk .sub { font-size: 20px; font-weight: 500; margin-bottom: 6px; }
-        .talk .by { color: var(--muted); font-size: 16px; margin-bottom: 26px; }
+        .talk .sub { font-size: clamp(18px, 1.7vw, 21px); line-height: 1.5; color: rgba(10,10,9,.78); margin-top: 12px; max-width: 30em; }
+        .talk .btn { margin-top: 28px; }
 
-        .talk h3 {
-            font-size: 14px;
-            font-weight: 700;
-            color: var(--muted);
-            margin: 44px 0 12px;
-            padding-top: 16px;
+        .rows { margin-top: 44px; }
+        .row {
+            display: grid;
+            grid-template-columns: 132px minmax(0, 1fr);
+            column-gap: 32px;
+            padding-block: 22px 26px;
             border-top: 1px solid var(--hairline);
         }
+        .row h3 { font-size: 14px; font-weight: 500; line-height: 1.7; color: var(--muted); padding-top: 2px; }
+        .row .cell { max-width: 36em; }
+        .cell p + p { margin-top: 12px; }
+        .cell ul, .cell ol { list-style: none; }
+        .cell li { padding-inline-start: 20px; position: relative; }
+        .cell li + li { margin-top: 6px; }
+        .cell ul li::before { content: ''; position: absolute; inset-inline-start: 2px; top: .78em; width: 8px; height: 1px; background: var(--ink); }
+        .cell ol { counter-reset: n; }
+        .cell ol li { counter-increment: n; padding-inline-start: 34px; }
+        .cell ol li + li { margin-top: 12px; }
+        .cell ol li::before { content: counter(n, decimal-leading-zero); position: absolute; inset-inline-start: 0; top: .3em; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+        .cell strong { font-weight: 500; }
 
-        .prose { max-width: 36em; }
-        .prose p + p { margin-top: 14px; }
-        .prose ul, .prose ol { padding-inline-start: 1.2em; }
-        .prose li + li { margin-top: 6px; }
+        .formats { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
+        .format strong { display: block; font-weight: 500; line-height: 1.45; margin-bottom: 6px; }
+        .format .label { display: block; margin-bottom: 8px; }
+        .format p { font-size: 15.5px; line-height: 1.65; color: rgba(10,10,9,.78); }
 
-        .formats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 44em; }
-        .format { background: var(--paper); border: 1px solid var(--hairline); padding: 20px 22px; }
-        .format strong { display: block; font-size: 18px; line-height: 1.35; margin-bottom: 8px; }
-        .format p { font-size: 16px; line-height: 1.6; }
-
-        .figure { margin: 34px 0 0; max-width: 44em; }
-        .figure img { display: block; width: 100%; height: auto; border: 1px solid var(--hairline); }
-        .figure.portrait { max-width: 460px; }
-        .figure figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+        .note { font-size: 14px; color: var(--muted); }
 
         .btn {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            min-height: 46px;
+            padding: 0 24px;
             font-family: var(--sans);
-            font-size: 17px;
+            font-size: 16px;
             font-weight: 500;
             text-decoration: none;
-            padding: 13px 26px;
-            min-height: 48px;
             border: 1px solid var(--ink);
             background: var(--ink);
             color: var(--bg);
@@ -151,28 +163,34 @@
             .btn:hover { background: transparent; color: var(--ink); }
             .btn.ghost:hover { background: var(--ink); color: var(--bg); }
         }
-        .btn:focus-visible, a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-        .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+        .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+        .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 
-        .note { font-size: 15px; color: var(--muted); margin-top: 28px; max-width: 36em; }
+        footer { border-top: 1px solid var(--hairline); }
+        footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-block: 28px 44px; font-size: 14px; color: var(--muted); }
+        footer nav { display: flex; gap: 24px; }
 
-        footer {
-            width: min(100%, 980px);
-            margin: 0 auto;
-            padding: 0 24px 56px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px 24px;
-            font-size: 15px;
-            color: var(--muted);
+        @media (max-width: 900px) {
+            :root { --side: 180px; --gap: 36px; }
+            .wrap { padding-inline: 24px; }
+            .row { grid-template-columns: 1fr; row-gap: 8px; }
+            .row h3 { padding-top: 0; }
         }
 
         @media (max-width: 640px) {
-            body { font-size: 17px; }
-            .intro { padding: 48px 0 40px; }
-            .talk { padding: 48px 0; }
-            .formats { grid-template-columns: 1fr; }
-            .bar nav { gap: 14px; }
+            body { font-size: 16.5px; }
+            .bar nav .opt { display: none; }
+            .bar .name { white-space: nowrap; }
+            .intro { padding-block: 56px 44px; }
+            .talk { grid-template-columns: 1fr; padding-block: 36px 48px; }
+            .side { position: static; margin-bottom: 28px; }
+            .side.has-img { display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: 20px; align-items: start; }
+            .side.has-img .label { grid-column: 1 / -1; }
+            .side.has-img figure { grid-column: 1; }
+            .side.has-img .facts { grid-column: 2; margin-top: 0; }
+            .side .cap { display: none; }
+            .rows { margin-top: 32px; }
+            .formats { grid-template-columns: 1fr; row-gap: 22px; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -185,133 +203,195 @@
 <body>
 
     <header>
-        <div class="bar">
+        <div class="wrap bar">
             <a class="name" href="../">ד״ר מיטל גבע</a>
             <nav>
-                <a href="../">לאתר</a>
+                <a class="opt" href="#proxybond">ProxyBond</a>
+                <a class="opt" href="#probes">פרובים</a>
                 <a href="#contact">יצירת קשר</a>
+                <a href="../">לאתר</a>
             </nav>
         </div>
     </header>
 
     <main>
 
-        <section class="intro">
+        <section class="wrap intro">
             <div class="label">מחקר · טכנולוגיה · עיצוב</div>
             <h1>הרצאות על הפרויקטים</h1>
             <p>אני בונה מערכות שבודקות איך בני אדם מתנהגים, ומרצה על מה שהן מגלות. לצוותים, לכנסים ולקורסים.</p>
         </section>
 
+        <div class="wrap">
+
         <section class="talk" id="proxybond">
-            <div class="label">הרצאה · ProxyBond</div>
-            <h2>לא מושלם, יוצא מן הכלל</h2>
-            <p class="sub">הרצאה על אופטימיזציה טכנולוגית של הורות, מדידה ושליטה</p>
-            <p class="by">ד״ר מיטל גבע · מדענית ומעצבת</p>
-            <a class="btn" href="mailto:meitals112@gmail.com?subject=%D7%94%D7%96%D7%9E%D7%A0%D7%AA%20%D7%94%D7%A8%D7%A6%D7%90%D7%94">להזמנת הרצאה</a>
+            <aside class="side has-img">
+                <div class="label">01 · הרצאה</div>
+                <figure>
+                    <img src="assets/soroka-lecture.jpg" width="1080" height="1920" alt="ד״ר מיטל גבע מרצה באודיטוריום במרכז הרפואי סורוקה, לצד שקף ההרצאה ומכשיר ההדגמה" loading="lazy">
+                    <figcaption class="cap">ההרצאה במרכז הרפואי סורוקה</figcaption>
+                </figure>
+                <dl class="facts">
+                    <div><dt>פרויקט</dt><dd><a href="../proxybond/">ProxyBond</a></dd></div>
+                    <div><dt>משך</dt><dd>כשעה, או 15 דקות</dd></div>
+                    <div><dt>כולל</dt><dd>הדגמה חיה</dd></div>
+                </dl>
+            </aside>
 
-            <h3>על מה ההרצאה</h3>
-            <div class="prose">
-                <p>לאורך ההיסטוריה הדרישות מהורים לא התחלפו. הן נערמו: לשמור על הילד בחיים, לדאוג להתפתחות הרגשית שלו, לגרות את המוח שלו, ולווסת את מערכת העצבים של ההורה עצמו. אף דור לפנינו לא נשא את כל זה בבת אחת.</p>
-                <p>ההרצאה שואלת מה הצעד הבא של התרבות הזו, ועונה בחפץ: ProxyBond, קליניקה שבה מודדים ומאמנים הורים עוד לפני שיש ילד, על רקמת מוח חיה שגודלה מהתאים שלהם ומקודדת כילד.</p>
-                <p>הקליניקה לא קיימת. המדע שהיא נשענת עליו כן: אורגנואידים מוחיים, ממשקי מוח־מחשב, ותאי עצב בצלחת שכבר למדו לשחק משחק מחשב. ההרצאה מתייחסת למערכת כאילו היא כבר כאן, ובודקת מה זה חושף על הורות, על טיפול ועל מה שאנחנו דורשים היום מהורים.</p>
-            </div>
+            <div class="body">
+                <h2>לא מושלם, יוצא מן הכלל</h2>
+                <p class="sub">הרצאה על אופטימיזציה טכנולוגית של הורות, מדידה ושליטה</p>
+                <a class="btn" href="mailto:meitals112@gmail.com?subject=%D7%94%D7%96%D7%9E%D7%A0%D7%AA%20%D7%94%D7%A8%D7%A6%D7%90%D7%94">להזמנת הרצאה</a>
 
-            <figure class="figure portrait">
-                <img src="assets/soroka-lecture.jpg" width="1080" height="1920" alt="ד״ר מיטל גבע מרצה באודיטוריום במרכז הרפואי סורוקה, לצד שקף ההרצאה ומכשיר ההדגמה" loading="lazy">
-                <figcaption>ההרצאה במרכז הרפואי סורוקה. <a href="../proxybond/">לעמוד הפרויקט ProxyBond</a></figcaption>
-            </figure>
+                <div class="rows">
+                    <div class="row">
+                        <h3>על מה ההרצאה</h3>
+                        <div class="cell">
+                            <p>לאורך ההיסטוריה הדרישות מהורים לא התחלפו. הן נערמו: לשמור על הילד בחיים, לדאוג להתפתחות הרגשית שלו, לגרות את המוח שלו, ולווסת את מערכת העצבים של ההורה עצמו. אף דור לפנינו לא נשא את כל זה בבת אחת.</p>
+                            <p>ההרצאה שואלת מה הצעד הבא של התרבות הזו, ועונה בחפץ: ProxyBond, קליניקה שבה מודדים ומאמנים הורים עוד לפני שיש ילד, על רקמת מוח חיה שגודלה מהתאים שלהם ומקודדת כילד.</p>
+                            <p>הקליניקה לא קיימת. המדע שהיא נשענת עליו כן: אורגנואידים מוחיים, ממשקי מוח־מחשב, ותאי עצב בצלחת שכבר למדו לשחק משחק מחשב. ההרצאה מתייחסת למערכת כאילו היא כבר כאן, ובודקת מה זה חושף על הורות, על טיפול ועל מה שאנחנו דורשים היום מהורים.</p>
+                        </div>
+                    </div>
 
-            <h3>למי זה מתאים</h3>
-            <div class="prose">
-                <ul>
-                    <li>צוותים של פסיכיאטריה, פסיכולוגיה ועבודה סוציאלית</li>
-                    <li>מערכות חינוך והדרכת הורים</li>
-                    <li>כנסים, ימי עיון והשתלמויות</li>
-                    <li>קורסים באקדמיה בעיצוב, טכנולוגיה ואתיקה</li>
-                </ul>
-            </div>
+                    <div class="row">
+                        <h3>למי זה מתאים</h3>
+                        <div class="cell">
+                            <ul>
+                                <li>צוותים של פסיכיאטריה, פסיכולוגיה ועבודה סוציאלית</li>
+                                <li>מערכות חינוך והדרכת הורים</li>
+                                <li>כנסים, ימי עיון והשתלמויות</li>
+                                <li>קורסים באקדמיה בעיצוב, טכנולוגיה ואתיקה</li>
+                            </ul>
+                        </div>
+                    </div>
 
-            <h3>שני פורמטים</h3>
-            <div class="formats">
-                <div class="format">
-                    <strong>הרצאה מלאה עם הדגמה חיה · כשעה</strong>
-                    <p>הרצאה, הדגמה של המכשיר מול הקהל, ושיחה פתוחה. כך היא התקיימה מול הצוות הרב־מקצועי של הפסיכיאטריה לילדים במרכז הרפואי סורוקה.</p>
+                    <div class="row">
+                        <h3>שני פורמטים</h3>
+                        <div class="cell formats">
+                            <div class="format">
+                                <span class="label">כשעה</span>
+                                <strong>הרצאה מלאה עם הדגמה חיה</strong>
+                                <p>הרצאה, הדגמה של המכשיר מול הקהל, ושיחה פתוחה. כך היא התקיימה מול הצוות הרב־מקצועי של הפסיכיאטריה לילדים במרכז הרפואי סורוקה.</p>
+                            </div>
+                            <div class="format">
+                                <span class="label">15 דקות</span>
+                                <strong>הרצאה קצרה לכנס או לפאנל</strong>
+                                <p>הגרסה המרוכזת. כך היא הוצגה בכנס השנתי של איגוד הפסיכיאטריה בישראל, בפאנל "רישיון להורות? הדרכת הורים ככלי למניעה ראשונית בפסיכיאטריה".</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <h3>איפה זה כבר היה</h3>
+                        <div class="cell">
+                            <ul>
+                                <li>המרכז הרפואי סורוקה, פסיכיאטריה לילדים</li>
+                                <li>הכנס השנתי של איגוד הפסיכיאטריה בישראל</li>
+                                <li>מיטאפ למעצבים ב־monday.com</li>
+                                <li>גלובס, כתבה על ProxyBond</li>
+                                <li>בצלאל, תערוכת הבוגרים, יולי–אוגוסט 2026</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <h3>הבהרה</h3>
+                        <div class="cell"><p class="note">ProxyBond הוא פרויקט של עיצוב ספקולטיבי. הקליניקה והשירות אינם קיימים.</p></div>
+                    </div>
                 </div>
-                <div class="format">
-                    <strong>הרצאה קצרה לכנס או לפאנל · 15 דקות</strong>
-                    <p>הגרסה המרוכזת. כך היא הוצגה בכנס השנתי של איגוד הפסיכיאטריה בישראל, בפאנל "רישיון להורות? הדרכת הורים ככלי למניעה ראשונית בפסיכיאטריה".</p>
-                </div>
             </div>
-
-            <h3>איפה זה כבר היה</h3>
-            <div class="prose">
-                <ul>
-                    <li>המרכז הרפואי סורוקה, פסיכיאטריה לילדים</li>
-                    <li>הכנס השנתי של איגוד הפסיכיאטריה בישראל</li>
-                    <li>מיטאפ למעצבים ב־monday.com</li>
-                    <li>גלובס, כתבה על ProxyBond</li>
-                    <li>בצלאל, תערוכת הבוגרים, יולי–אוגוסט 2026</li>
-                </ul>
-            </div>
-
-            <p class="note">ProxyBond הוא פרויקט של עיצוב ספקולטיבי. הקליניקה והשירות אינם קיימים.</p>
         </section>
 
         <section class="talk" id="probes">
-            <div class="label">סדנה · Probe Design</div>
-            <h2>הצצה אמיתית לאדם ולחיים שלו</h2>
-            <p class="sub">סדנה מעשית בעיצוב פרובים: מה שדיווח עצמי לא מראה · שעתיים</p>
-            <p class="by">ד״ר מיטל גבע · מדענית ומעצבת</p>
-            <a class="btn" href="mailto:meitals112@gmail.com?subject=%D7%94%D7%96%D7%9E%D7%A0%D7%AA%20%D7%A1%D7%93%D7%A0%D7%94">להזמנת הסדנה</a>
+            <aside class="side">
+                <div class="label">02 · סדנה</div>
+                <dl class="facts" style="margin-top: 0;">
+                    <div><dt>נושא</dt><dd>Probe Design</dd></div>
+                    <div><dt>משך</dt><dd>שעתיים</dd></div>
+                    <div><dt>אופי</dt><dd>סדנה מעשית</dd></div>
+                </dl>
+            </aside>
 
-            <h3>על מה הסדנה</h3>
-            <div class="prose">
-                <p>פרוב הוא ערכה שהמשתתפים במחקר מקבלים הביתה: מצלמה, יומן, גלויות, משימות. הם מתעדים את החיים שלהם בעצמם, בבית ובזמן שלהם. הפרוב לא מודד ולא מחפש תשובה נכונה. הוא מגיע למקומות שראיון ושאלון לא מגיעים אליהם: רגשות, הרגלים סמויים, מה שקורה בבית.</p>
-            </div>
+            <div class="body">
+                <h2>הצצה אמיתית לאדם ולחיים שלו</h2>
+                <p class="sub">סדנה מעשית בעיצוב פרובים: מה שדיווח עצמי לא מראה</p>
+                <a class="btn" href="mailto:meitals112@gmail.com?subject=%D7%94%D7%96%D7%9E%D7%A0%D7%AA%20%D7%A1%D7%93%D7%A0%D7%94">להזמנת הסדנה</a>
 
-            <h3>מה עושים בסדנה</h3>
-            <div class="prose">
-                <ol>
-                    <li><strong>השיטה:</strong> מאיפה היא באה ומה היא מאפשרת לראות, עם דוגמאות ממחקרים (אוכל ורגש, דמנציה, משפחות, עתיד אחרי משבר).</li>
-                    <li><strong>ארבעה סוגי פרובים:</strong> Cultural, Design, Technology ו-Speculative, ואיך מתאימים סוג לשאלת מחקר.</li>
-                    <li><strong>בונים פרוב:</strong> כל צוות מנסח שאלת מחקר, בוחר סוג וקהל, ומעצב ערכה משלו, עם דף עבודה וערכת אביזרים חתוכים בלייזר.</li>
-                </ol>
-            </div>
+                <div class="rows">
+                    <div class="row">
+                        <h3>על מה הסדנה</h3>
+                        <div class="cell">
+                            <p>פרוב הוא ערכה שהמשתתפים במחקר מקבלים הביתה: מצלמה, יומן, גלויות, משימות. הם מתעדים את החיים שלהם בעצמם, בבית ובזמן שלהם. הפרוב לא מודד ולא מחפש תשובה נכונה. הוא מגיע למקומות שראיון ושאלון לא מגיעים אליהם: רגשות, הרגלים סמויים, מה שקורה בבית.</p>
+                        </div>
+                    </div>
 
-            <h3>איפה זה כבר היה</h3>
-            <div class="prose">
-                <ul>
-                    <li>בצלאל, במסגרת קורס, דצמבר 2025</li>
-                </ul>
+                    <div class="row">
+                        <h3>מה עושים בסדנה</h3>
+                        <div class="cell">
+                            <ol>
+                                <li><strong>השיטה.</strong> מאיפה היא באה ומה היא מאפשרת לראות, עם דוגמאות ממחקרים (אוכל ורגש, דמנציה, משפחות, עתיד אחרי משבר).</li>
+                                <li><strong>ארבעה סוגי פרובים.</strong> Cultural, Design, Technology ו-Speculative, ואיך מתאימים סוג לשאלת מחקר.</li>
+                                <li><strong>בונים פרוב.</strong> כל צוות מנסח שאלת מחקר, בוחר סוג וקהל, ומעצב ערכה משלו, עם דף עבודה וערכת אביזרים חתוכים בלייזר.</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <h3>איפה זה כבר היה</h3>
+                        <div class="cell">
+                            <ul>
+                                <li>בצלאל, במסגרת קורס, דצמבר 2025</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
         <section class="talk" id="about">
-            <div class="label">מי אני</div>
-            <h2>ד״ר מיטל גבע</h2>
-            <div class="prose" style="margin-top: 18px;">
-                <p>אני בונה מערכות שבודקות איך בני אדם מתנהגים: סימולטורים, מיצבים וממשקים. דוקטורט בהנדסת מכונות מאוניברסיטת בן־גוריון, פוסט־דוקטורט וראש מעבדת מחקר באוניברסיטת תל אביב, ותואר שני בעיצוב תעשייתי בבצלאל. התמחיתי במעבדת DLX באוניברסיטת טוקיו בעבודה עם אורגנואידים מוחיים. ProxyBond הוא פרויקט הגמר שלי בבצלאל, בהנחיית תומר ספיר.</p>
+            <aside class="side">
+                <div class="label">מי אני</div>
+            </aside>
+            <div class="body">
+                <h2>ד״ר מיטל גבע</h2>
+                <p class="sub" style="max-width: 36em;">אני בונה מערכות שבודקות איך בני אדם מתנהגים: סימולטורים, מיצבים וממשקים.</p>
+                <div class="rows">
+                    <div class="row">
+                        <h3>רקע</h3>
+                        <div class="cell">
+                            <p>דוקטורט בהנדסת מכונות מאוניברסיטת בן־גוריון, פוסט־דוקטורט וראש מעבדת מחקר באוניברסיטת תל אביב, ותואר שני בעיצוב תעשייתי בבצלאל. התמחיתי במעבדת DLX באוניברסיטת טוקיו בעבודה עם אורגנואידים מוחיים. ProxyBond הוא פרויקט הגמר שלי בבצלאל, בהנחיית תומר ספיר.</p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <section class="talk" id="contact" style="border-bottom: 0;">
-            <div class="label">להזמנה</div>
-            <h2>יצירת קשר</h2>
-            <div class="prose" style="margin-top: 18px;">
-                <p>כתבו לי כמה מילים על הצוות או האירוע, ואחזור אליכם עם פרטים ותאריכים.</p>
-            </div>
-            <div class="buttons">
-                <a class="btn" href="mailto:meitals112@gmail.com?subject=%D7%94%D7%96%D7%9E%D7%A0%D7%AA%20%D7%94%D7%A8%D7%A6%D7%90%D7%94">שליחת מייל</a>
-                <a class="btn ghost" href="https://www.instagram.com/meitalgeva/" target="_blank" rel="noopener noreferrer">הודעה באינסטגרם</a>
+        <section class="talk" id="contact">
+            <aside class="side">
+                <div class="label">להזמנה</div>
+            </aside>
+            <div class="body">
+                <h2>יצירת קשר</h2>
+                <p class="sub">כתבו לי כמה מילים על הצוות או האירוע, ואחזור אליכם עם פרטים ותאריכים.</p>
+                <div class="buttons">
+                    <a class="btn" href="mailto:meitals112@gmail.com?subject=%D7%94%D7%96%D7%9E%D7%A0%D7%AA%20%D7%94%D7%A8%D7%A6%D7%90%D7%94">שליחת מייל</a>
+                    <a class="btn ghost" href="https://www.instagram.com/meitalgeva/" target="_blank" rel="noopener noreferrer">הודעה באינסטגרם</a>
+                </div>
             </div>
         </section>
+
+        </div>
 
     </main>
 
     <footer>
-        <span>ד״ר מיטל גבע</span>
-        <a href="../">meitalgeva.com</a>
-        <a href="https://www.instagram.com/meitalgeva/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <div class="wrap">
+            <span>ד״ר מיטל גבע</span>
+            <nav>
+                <a href="../">meitalgeva.com</a>
+                <a href="https://www.instagram.com/meitalgeva/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </nav>
+        </div>
     </footer>
 
 </body>
