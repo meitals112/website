@@ -216,8 +216,8 @@
 
         .hero-title {
             font-family: "Glock Grotesk", var(--condensed);
-            font-size: clamp(50px, 8vw, 104px);
-            line-height: .86;
+            font-size: clamp(42px, 6.4vw, 86px);
+            line-height: .88;
             letter-spacing: -.055em;
             font-weight: 400;
             text-transform: uppercase;
@@ -225,19 +225,18 @@
             margin: 0 0 30px;
         }
 
-        .hero-title-lead { display: block; }
-
-        .hero-title-rest {
+        .hero-title-lead {
             display: block;
-            margin-top: clamp(14px, 1.6vw, 22px);
+            margin-bottom: clamp(12px, 1.4vw, 20px);
             font-family: var(--condensed);
             font-size: clamp(25px, 3.3vw, 42px);
             font-weight: 300;
             line-height: 1.08;
             letter-spacing: -.012em;
             text-transform: none;
-            max-width: 15em;
         }
+
+        .hero-title-rest { display: block; }
 
         .hero-tagline {
             font-family: var(--mono);
@@ -1413,6 +1412,21 @@ The project synthesizes neuroscience, developmental psychology, and neuromorphic
                 return { alpha: link.startAlpha * (1 - p), dotScale: Math.max(0, link.startScale * (1 - p)) };
             }
 
+            function dissolveBursts(now) {
+                for (const burst of bursts) {
+                    const state = burstState(burst, now);
+                    if (!state || state.alpha < 0.06) continue;
+                    movingLinks.push({
+                        idx: burst.idx,
+                        startAlpha: state.alpha,
+                        startScale: Math.max(0.3, state.dotScale),
+                        startTime: now,
+                        duration: 320
+                    });
+                }
+                bursts = [];
+            }
+
             function followPointer(now) {
                 const dt = Math.min(64, now - (lastFrame || now));
                 let tx, ty;
@@ -1427,11 +1441,22 @@ The project synthesizes neuroscience, developmental psychology, and neuromorphic
                 hub.x += (tx - hub.x) * k;
                 hub.y += (ty - hub.y) * k;
                 hub.phase = 'follow';
-                if (now - lastFollowEmit > 3000) {
+
+                // While the hub travels its lines are erased; they are rebuilt once it stops.
+                const travelling = Math.hypot(tx - hub.x, ty - hub.y) > 1.2;
+                if (travelling) {
+                    if (bursts.length) dissolveBursts(now);
+                    hub.settled = false;
+                } else if (!hub.settled) {
+                    hub.settled = true;
+                    spawnBurst(now + 90, hub.x, hub.y, -1, true);
+                    lastFollowEmit = now;
+                } else if (now - lastFollowEmit > 3000) {
                     spawnBurst(now, hub.x, hub.y, -1, true);
                     lastFollowEmit = now;
                 }
-                if (!pointer.active && Math.hypot(tx - hub.x, ty - hub.y) < 0.6) {
+
+                if (!pointer.active && !travelling) {
                     hub.x = tx;
                     hub.y = ty;
                     hub.returning = false;
@@ -1439,9 +1464,8 @@ The project synthesizes neuroscience, developmental psychology, and neuromorphic
                     hub.nextIndex = hub.currentIndex;
                     hub.phase = 'hold';
                     hub.phaseStart = now;
-                    hub.phaseEnd = now + cfg.arrivePause;
+                    hub.phaseEnd = now + cfg.arrivePause + 900;
                     hub.emittedForStop = true;
-                    movingLinks = [];
                 }
             }
 
@@ -1607,7 +1631,7 @@ The project synthesizes neuroscience, developmental psychology, and neuromorphic
                         pointer.active = true;
                         hub.returning = false;
                         for (const b of bursts) b.follow = true;
-                        lastFollowEmit = performance.now() - 2400;
+                        hub.settled = false;
                     }
                 }, { passive: true });
                 panel.addEventListener('pointerleave', () => {
