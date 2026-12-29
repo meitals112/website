@@ -101,6 +101,7 @@
             display: grid;
             grid-template-columns: minmax(0, 1fr) 320px;
             grid-template-areas: "head info" "body info";
+            grid-template-rows: auto 1fr;
             column-gap: 80px;
             padding-block: 64px 88px;
             border-top: 1px solid var(--ink);
@@ -205,7 +206,7 @@
             .card h2 { font-size: 19px; }
             .card p { font-size: 14.5px; }
             .card .more { display: none; }
-            .talk { grid-template-columns: 1fr; grid-template-areas: "head" "info" "body"; padding-block: 44px 56px; }
+            .talk { grid-template-columns: 1fr; grid-template-areas: "head" "info" "body"; grid-template-rows: auto; padding-block: 44px 56px; }
             .info { position: static; margin-top: 28px; }
             .info img { aspect-ratio: 4 / 5; }
             .body h3 { margin-top: 32px; }
@@ -348,7 +349,7 @@
                 </figure>
                 <dl class="facts">
                     <div><dt>נושא</dt><dd>Longevity Design</dd></div>
-                    <div><dt>משך</dt><dd>כשעה, או 20 דקות</dd></div>
+                    <div><dt>משך</dt><dd>כשעה</dd></div>
                     <div><dt>כולל</dt><dd>לוח אינטראקטיבי לקהל</dd></div>
                 </dl>
                 <h3>איפה זה כבר היה</h3>
