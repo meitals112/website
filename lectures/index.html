@@ -84,11 +84,11 @@
         .intro p { font-size: clamp(18px, 1.8vw, 21px); line-height: 1.55; max-width: 30em; color: rgba(10,10,9,.78); }
 
         /* index of talks */
-        .index { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; padding-bottom: 88px; }
+        .index { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding-bottom: 88px; }
         .card { display: block; text-decoration: none; }
         .card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #0a0a09; }
         .card .label { display: block; margin: 16px 0 8px; }
-        .card h2 { font-size: 23px; font-weight: 500; line-height: 1.25; letter-spacing: -.01em; }
+        .card h2 { font-size: 21px; font-weight: 500; line-height: 1.25; letter-spacing: -.01em; }
         .card p { font-size: 15.5px; line-height: 1.55; color: var(--muted); margin-top: 6px; }
         .card .more { display: inline-block; margin-top: 12px; font-size: 14px; border-bottom: 1px solid var(--ink); padding-bottom: 1px; }
         @media (hover: hover) and (pointer: fine) {
@@ -189,6 +189,7 @@
         @media (max-width: 900px) {
             .wrap { padding-inline: 24px; }
             .talk { grid-template-columns: minmax(0, 1fr) 250px; column-gap: 40px; }
+            .index { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
         }
 
         @media (max-width: 720px) {
@@ -234,7 +235,7 @@
         <section class="wrap intro">
             <div class="label">מחקר · טכנולוגיה · עיצוב</div>
             <h1>הרצאות על הפרויקטים</h1>
-            <p>כל הרצאה כאן מבוססת על פרויקט שבניתי: מכשיר, מודל או ערכת מחקר שבודקים איך בני אדם מתנהגים. אפשר להזמין אותן לצוות, לכנס או לקורס.</p>
+            <p>כל הרצאה כאן מבוססת על פרויקט שבניתי: מכשיר, מודל, לוח או ערכת מחקר שבודקים איך בני אדם מתנהגים. אפשר להזמין אותן לצוות, לכנס או לקורס.</p>
         </section>
 
         <nav class="wrap index" aria-label="ההרצאות">
@@ -245,16 +246,23 @@
                 <p>על אופטימיזציה טכנולוגית של הורות, מדידה ושליטה. עם הדגמה חיה.</p>
                 <span class="more">לפרטים</span>
             </a>
+            <a class="card" href="#longevity">
+                <img src="assets/longevity-board.jpg" alt="">
+                <span class="label">02 · הרצאה</span>
+                <h2>מעבר ללחצן המצוקה</h2>
+                <p>על עיצוב לחיים ארוכים. עם לוח אינטראקטיבי לקהל.</p>
+                <span class="more">לפרטים</span>
+            </a>
             <a class="card" href="#swipe">
                 <img src="../assets/tinder-particle-simulation.png" alt="">
-                <span class="label">02 · הרצאה חדשה</span>
+                <span class="label">03 · הרצאה חדשה</span>
                 <h2>סווייפ לימבו</h2>
                 <p>אהבה, התמכרות, ואלגוריתם חסר רחמים.</p>
                 <span class="more">לפרטים</span>
             </a>
             <a class="card" href="#probes">
                 <img src="assets/probe-workshop.jpg" alt="" style="object-position: 50% 40%;">
-                <span class="label">03 · סדנה</span>
+                <span class="label">04 · סדנה</span>
                 <h2>הצצה אמיתית לאדם ולחיים שלו</h2>
                 <p>סדנה מעשית בעיצוב פרובים. שעתיים.</p>
                 <span class="more">לפרטים</span>
@@ -324,9 +332,49 @@
             </div>
         </section>
 
+        <section class="talk" id="longevity">
+            <div class="head">
+                <span class="label">02 · הרצאה</span>
+                <h2>מעבר ללחצן המצוקה</h2>
+                <p class="sub">הרצאה על עיצוב לחיים ארוכים</p>
+            </div>
+
+            <aside class="info">
+                <figure>
+                    <img src="assets/longevity-board.jpg" alt="לוח עם השאלה מה אני רוצה להמשיך לעשות בגיל 80, וחוטים צבעוניים שהמשתתפים מתחו בין התשובות" loading="lazy">
+                    <figcaption class="cap">הלוח אחרי שהמשתתפים מתחו בו חוטים</figcaption>
+                </figure>
+                <dl class="facts">
+                    <div><dt>נושא</dt><dd>Longevity Design</dd></div>
+                    <div><dt>כולל</dt><dd>לוח אינטראקטיבי לקהל</dd></div>
+                </dl>
+                <h3>איפה זה כבר היה</h3>
+                <ul>
+                    <li>בקיבוץ, לחברים בכל הגילים, ספטמבר 2026</li>
+                </ul>
+                <a class="btn" href="mailto:meitals112@gmail.com?subject=%D7%94%D7%A8%D7%A6%D7%90%D7%94%20%D7%A2%D7%9C%20%D7%A2%D7%99%D7%A6%D7%95%D7%91%20%D7%9C%D7%97%D7%99%D7%99%D7%9D%20%D7%90%D7%A8%D7%95%D7%9B%D7%99%D7%9D">להזמנת הרצאה</a>
+            </aside>
+
+            <div class="body">
+                <h3>על מה ההרצאה</h3>
+                <p>בני 60, 70 ו־80 הולכים להופעות, מטיילים בעולם, קונים אונליין, ואפילו בטינדר. ובכל זאת, כשמעצבים עבורם, מצמצמים אוכלוסייה שלמה לשלוש הוראות: אל תיפול, אל תשכח, אל תלך לאיבוד.</p>
+                <p>ההרצאה עוסקת בפער הזה, בין החיים שאנשים באמת חיים לבין החיים שאנחנו מדמיינים עבורם. הדוגמה המרכזית היא לחצן המצוקה: מוצר שעובד באופן מושלם במעבדה, ומונח על השידה בזמן שהאדם שצריך אותו נמצא על הרצפה. זו לא תקלה הנדסית. זו תקלה עיצובית.</p>
+                <p>אנחנו יודעים די טוב איך להוסיף שנים לחיים. ההרצאה שואלת איך מוסיפים חיים לתוך השנים.</p>
+
+                <h3>מה בהרצאה</h3>
+                <ol>
+                    <li><strong>הפער.</strong> מי הם בני ה־60 ומעלה היום, ומה מציעים להם.</li>
+                    <li><strong>לחצן המצוקה.</strong> למה אנשים לא עונדים אותו, ואיזה מוצר באמת יהיה עליך כשתצטרך אותו.</li>
+                    <li><strong>מעיצוב מפצה לעיצוב נחשק.</strong> דוגמאות ממעבדות ב־MIT ובאנגליה, בהן בדיקת שמיעה שהפכה לטיול ביער.</li>
+                    <li><strong>מהבית לקהילה.</strong> עיצוב הוא גם שירות, מרחב וקהילה, לא רק מוצר.</li>
+                    <li><strong>הלוח.</strong> המשתתפים מחברים בחוטים צבעוניים בין שתי שאלות: מה אני רוצה להמשיך לעשות בגיל 80, ומה צריך להשתנות בקהילה כדי שזה יתאפשר.</li>
+                </ol>
+            </div>
+        </section>
+
         <section class="talk" id="swipe">
             <div class="head">
-                <span class="label">02 · הרצאה חדשה</span>
+                <span class="label">03 · הרצאה חדשה</span>
                 <h2>סווייפ לימבו</h2>
                 <p class="sub">אהבה, התמכרות, ואלגוריתם חסר רחמים</p>
             </div>
@@ -363,7 +411,7 @@
 
         <section class="talk" id="probes">
             <div class="head">
-                <span class="label">03 · סדנה</span>
+                <span class="label">04 · סדנה</span>
                 <h2>הצצה אמיתית לאדם ולחיים שלו</h2>
                 <p class="sub">סדנה מעשית בעיצוב פרובים: מה שדיווח עצמי לא מראה</p>
             </div>
