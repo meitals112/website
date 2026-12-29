@@ -132,6 +132,7 @@
         .format p { font-size: 15.5px; line-height: 1.65; color: rgba(10,10,9,.78); }
 
         .info img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #0a0a09; }
+        .info img.full { aspect-ratio: auto; height: auto; }
         .info .cap { font-size: 13px; line-height: 1.5; color: var(--muted); margin-top: 8px; }
         .facts { margin-top: 20px; border-top: 1px solid var(--hairline); }
         .facts div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--hairline); font-size: 14.5px; line-height: 1.45; }
@@ -148,12 +149,14 @@
         .press ul { list-style: none; }
         .press li { border-top: 1px solid var(--hairline); }
         .press li:last-child { border-bottom: 1px solid var(--hairline); }
-        .press a { display: grid; grid-template-columns: 180px minmax(0, 1fr) auto; column-gap: 32px; align-items: baseline; padding: 20px 0; text-decoration: none; }
+        .press a { display: grid; grid-template-columns: 200px minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 40px; row-gap: 10px; align-items: start; padding: 28px 0; text-decoration: none; }
+        .press img { grid-row: 1 / -1; display: block; width: 100%; height: auto; border: 1px solid var(--hairline); }
         .press .src { font-size: 14px; color: var(--muted); }
         .press .ttl { font-size: clamp(18px, 1.9vw, 22px); line-height: 1.4; }
-        .press .go { font-size: 14px; white-space: nowrap; border-bottom: 1px solid var(--ink); }
+        .press .ttl { max-width: 26em; }
+        .press .go { font-size: 14px; white-space: nowrap; border-bottom: 1px solid var(--ink); justify-self: start; margin-top: 6px; }
         @media (hover: hover) and (pointer: fine) { .press a .ttl { transition: opacity 200ms ease; } .press a:hover .ttl { opacity: .65; } }
-        @media (max-width: 720px) { .press { padding-block: 40px 48px; } .press a { grid-template-columns: 1fr; row-gap: 6px; } .press .go { justify-self: start; } }
+        @media (max-width: 720px) { .press { padding-block: 40px 48px; } .press a { grid-template-columns: 104px minmax(0, 1fr); column-gap: 18px; } }
 
         .note { font-size: 14px; color: var(--muted); }
 
@@ -236,7 +239,7 @@
 
         <nav class="wrap index" aria-label="ההרצאות">
             <a class="card" href="#proxybond">
-                <img src="assets/soroka-lecture.jpg" alt="" style="object-position: 50% 62%;">
+                <img src="assets/soroka-lecture.jpg" alt="" style="object-position: 50% 42%;">
                 <span class="label">01 · הרצאה</span>
                 <h2>לא מושלם, יוצא מן הכלל</h2>
                 <p>על אופטימיזציה טכנולוגית של הורות, מדידה ושליטה. עם הדגמה חיה.</p>
@@ -269,7 +272,7 @@
 
             <aside class="info">
                 <figure>
-                    <img src="assets/soroka-lecture.jpg" alt="ד״ר מיטל גבע מרצה באודיטוריום במרכז הרפואי סורוקה, לצד שקף ההרצאה ומכשיר ההדגמה" loading="lazy" style="object-position: 50% 62%;">
+                    <img src="assets/soroka-lecture.jpg" alt="ד״ר מיטל גבע מרצה באודיטוריום במרכז הרפואי סורוקה, לצד שקף ההרצאה ומכשיר ההדגמה" loading="lazy" class="full" width="1080" height="1920">
                     <figcaption class="cap">ההרצאה במרכז הרפואי סורוקה</figcaption>
                 </figure>
                 <dl class="facts">
@@ -400,6 +403,7 @@
             <ul>
                 <li>
                     <a href="https://www.globes.co.il/news/article.aspx?did=1001552964" target="_blank" rel="noopener noreferrer">
+                        <img src="assets/globes-article.jpg" width="640" height="873" alt="עמוד הכתבה בגלובס תרבות" loading="lazy">
                         <span class="src">גלובס · אוגוסט 2026</span>
                         <span class="ttl">פרויקט האומנות של הד״ר להנדסת מכונות עלול לגרום לכם לפקפק בהחלטות הורות שעשיתם</span>
                         <span class="go" aria-hidden="true">לכתבה ↖</span>
