@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>הרצאות | ד״ר מיטל גבע</title>
-    <meta name="description" content="ד״ר מיטל גבע בונה מערכות שבודקות איך בני אדם מתנהגים, ומרצה על מה שהן מגלות. הרצאות לצוותים, לכנסים ולקורסים.">
+    <meta name="description" content="הרצאות של ד״ר מיטל גבע. כל אחת מבוססת על פרויקט שבודק איך בני אדם מתנהגים. לצוותים, לכנסים ולקורסים.">
     <link rel="canonical" href="https://meitalgeva.com/lectures/">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="he_IL">
     <meta property="og:url" content="https://meitalgeva.com/lectures/">
     <meta property="og:title" content="הרצאות | ד״ר מיטל גבע">
-    <meta property="og:description" content="ד״ר מיטל גבע בונה מערכות שבודקות איך בני אדם מתנהגים, ומרצה על מה שהן מגלות. הרצאות לצוותים, לכנסים ולקורסים.">
+    <meta property="og:description" content="הרצאות של ד״ר מיטל גבע. כל אחת מבוססת על פרויקט שבודק איך בני אדם מתנהגים. לצוותים, לכנסים ולקורסים.">
     <meta property="og:image" content="https://meitalgeva.com/proxybond/assets/exhibition.png">
     <meta name="twitter:card" content="summary_large_image">
 
@@ -108,7 +108,7 @@
         }
         .head { grid-area: head; }
         .body { grid-area: body; max-width: 38em; }
-        .info { grid-area: info; align-self: start; position: sticky; top: 84px; }
+        .info { grid-area: info; align-self: start; position: sticky; top: 84px; margin-top: 40px; }
 
         .head .label { display: block; margin-bottom: 14px; }
         .talk h2 { font-size: clamp(30px, 3.8vw, 48px); font-weight: 400; line-height: 1.12; letter-spacing: -.02em; }
@@ -131,8 +131,7 @@
         .format .label { display: block; margin-bottom: 8px; }
         .format p { font-size: 15.5px; line-height: 1.65; color: rgba(10,10,9,.78); }
 
-        .info img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #0a0a09; }
-        .info img.full { aspect-ratio: auto; height: auto; }
+        .info img { display: block; width: 100%; aspect-ratio: 2 / 3; height: auto; object-fit: cover; background: #0a0a09; }
         .info .cap { font-size: 13px; line-height: 1.5; color: var(--muted); margin-top: 8px; }
         .facts { margin-top: 20px; border-top: 1px solid var(--hairline); }
         .facts div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--hairline); font-size: 14.5px; line-height: 1.45; }
@@ -205,6 +204,7 @@
             .card .more { display: none; }
             .talk { grid-template-columns: 1fr; grid-template-areas: "head" "info" "body"; padding-block: 44px 56px; }
             .info { position: static; margin-top: 28px; }
+            .info img { aspect-ratio: 4 / 5; }
             .body h3 { margin-top: 32px; }
             .formats { grid-template-columns: 1fr; row-gap: 22px; }
         }
@@ -234,7 +234,7 @@
         <section class="wrap intro">
             <div class="label">מחקר · טכנולוגיה · עיצוב</div>
             <h1>הרצאות על הפרויקטים</h1>
-            <p>אני בונה מערכות שבודקות איך בני אדם מתנהגים, ומרצה על מה שהן מגלות. לצוותים, לכנסים ולקורסים.</p>
+            <p>כל הרצאה כאן מבוססת על פרויקט שבניתי: מכשיר, מודל או ערכת מחקר שבודקים איך בני אדם מתנהגים. אפשר להזמין אותן לצוות, לכנס או לקורס.</p>
         </section>
 
         <nav class="wrap index" aria-label="ההרצאות">
@@ -272,7 +272,7 @@
 
             <aside class="info">
                 <figure>
-                    <img src="assets/soroka-lecture.jpg" alt="ד״ר מיטל גבע מרצה באודיטוריום במרכז הרפואי סורוקה, לצד שקף ההרצאה ומכשיר ההדגמה" loading="lazy" class="full" width="1080" height="1920">
+                    <img src="assets/soroka-lecture.jpg" alt="ד״ר מיטל גבע מרצה באודיטוריום במרכז הרפואי סורוקה, לצד שקף ההרצאה ומכשיר ההדגמה" loading="lazy" style="object-position: 50% 67%;">
                     <figcaption class="cap">ההרצאה במרכז הרפואי סורוקה</figcaption>
                 </figure>
                 <dl class="facts">
@@ -370,7 +370,7 @@
 
             <aside class="info">
                 <figure>
-                    <img src="assets/probe-workshop.jpg" alt="אביזרים חתוכים בלייזר פרושים על שולחן, עם דף העבודה של הסדנה, עפרונות ופתקים" loading="lazy" style="object-position: 50% 40%;">
+                    <img src="assets/probe-workshop.jpg" alt="אביזרים חתוכים בלייזר פרושים על שולחן, עם דף העבודה של הסדנה, עפרונות ופתקים" loading="lazy">
                     <figcaption class="cap">ערכת הסדנה: אביזרים, דף עבודה ועפרונות</figcaption>
                 </figure>
                 <dl class="facts">
