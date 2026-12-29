@@ -1238,6 +1238,31 @@ The project synthesizes neuroscience, developmental psychology, and neuromorphic
             const lerp = (a, b, t) => a + (b - a) * t;
             const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 
+            // cubic-bezier(x1, y1, x2, y2) as a function of progress 0..1
+            function bezier(x1, y1, x2, y2) {
+                const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+                const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+                return (x) => {
+                    if (x <= 0) return 0;
+                    if (x >= 1) return 1;
+                    let lo = 0, hi = 1, t = x;
+                    for (let i = 0; i < 22; i++) {
+                        const fx = ((ax * t + bx) * t + cx) * t;
+                        if (fx < x) lo = t; else hi = t;
+                        t = (lo + hi) / 2;
+                    }
+                    return ((ay * t + by) * t + cy) * t;
+                };
+            }
+            const easeOutStrong = bezier(0.23, 1, 0.32, 1);       // entering / exiting
+            const easeInOutStrong = bezier(0.77, 0, 0.175, 1);    // moving on screen
+
+            // Spring that carries the hub to the mouse: 0.5s, bounce 0.1 (crisp, almost no overshoot).
+            const SPRING_DURATION = 0.5, SPRING_BOUNCE = 0.1;
+            const springK = Math.pow(2 * Math.PI / SPRING_DURATION, 2);
+            const springC = 4 * Math.PI * (1 - SPRING_BOUNCE) / SPRING_DURATION;
+            const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
             function buildGrid() {
                 grid = [];
                 activeIndices = [];
@@ -1292,7 +1317,10 @@ The project synthesizes neuroscience, developmental psychology, and neuromorphic
                     phaseStart: now,
                     phaseEnd: now + cfg.arrivePause,
                     moveDuration: 0,
-                    emittedForStop: false
+                    emittedForStop: false,
+                    vx: 0,
+                    vy: 0,
+                    motion: 0
                 };
                 bursts = [];
                 movingLinks = [];
@@ -1365,8 +1393,8 @@ The project synthesizes neuroscience, developmental psychology, and neuromorphic
                     follow: !!follow,
                     originX,
                     originY,
-                    start: startTime + i * 62,
-                    duration: cfg.burstDuration + Math.random() * 220,
+                    start: startTime + i * (follow ? 40 : 62),
+                    duration: follow ? 620 : cfg.burstDuration + Math.random() * 220,
                     linger: cfg.linger,
                     fade: cfg.fadeDuration + Math.random() * 220
                 }));
@@ -1377,7 +1405,7 @@ The project synthesizes neuroscience, developmental psychology, and neuromorphic
                 const t = now - burst.start;
                 if (t < 0) return null;
                 if (t < burst.duration) {
-                    const p = easeOut(t / burst.duration);
+                    const p = easeOutStrong(t / burst.duration);
                     return { drawP: p, alpha: p, dotScale: p };
                 }
                 if (t < burst.duration + burst.linger) {
@@ -1408,7 +1436,7 @@ The project synthesizes neuroscience, developmental psychology, and neuromorphic
             function movingLinkState(link, now) {
                 const t = (now - link.startTime) / link.duration;
                 if (t < 0 || t >= 1) return null;
-                const p = smooth(t);
+                const p = link.fast ? easeOutStrong(t) : smooth(t);
                 return { alpha: link.startAlpha * (1 - p), dotScale: Math.max(0, link.startScale * (1 - p)) };
             }
 
@@ -1421,7 +1449,8 @@ The project synthesizes neuroscience, developmental psychology, and neuromorphic
                         startAlpha: state.alpha,
                         startScale: Math.max(0.3, state.dotScale),
                         startTime: now,
-                        duration: 320
+                        duration: 200,
+                        fast: true
                     });
                 }
                 bursts = [];
@@ -1437,19 +1466,24 @@ The project synthesizes neuroscience, developmental psychology, and neuromorphic
                     tx = grid[hub.currentIndex].x;
                     ty = grid[hub.currentIndex].y;
                 }
-                const k = 1 - Math.exp(-dt / 150);
-                hub.x += (tx - hub.x) * k;
-                hub.y += (ty - hub.y) * k;
+                // Spring integration in small fixed steps, so it stays stable at any frame rate.
+                for (let left = dt; left > 0; left -= 8) {
+                    const h = Math.min(8, left) / 1000;
+                    hub.vx += (springK * (tx - hub.x) - springC * hub.vx) * h;
+                    hub.vy += (springK * (ty - hub.y) - springC * hub.vy) * h;
+                    hub.x += hub.vx * h;
+                    hub.y += hub.vy * h;
+                }
                 hub.phase = 'follow';
 
                 // While the hub travels its lines are erased; they are rebuilt once it stops.
-                const travelling = Math.hypot(tx - hub.x, ty - hub.y) > 1.2;
+                const travelling = Math.hypot(tx - hub.x, ty - hub.y) > 2 || Math.hypot(hub.vx, hub.vy) > 24;
                 if (travelling) {
                     if (bursts.length) dissolveBursts(now);
                     hub.settled = false;
                 } else if (!hub.settled) {
                     hub.settled = true;
-                    spawnBurst(now + 90, hub.x, hub.y, -1, true);
+                    spawnBurst(now, hub.x, hub.y, -1, true);
                     lastFollowEmit = now;
                 } else if (now - lastFollowEmit > 3000) {
                     spawnBurst(now, hub.x, hub.y, -1, true);
@@ -1459,6 +1493,8 @@ The project synthesizes neuroscience, developmental psychology, and neuromorphic
                 if (!pointer.active && !travelling) {
                     hub.x = tx;
                     hub.y = ty;
+                    hub.vx = 0;
+                    hub.vy = 0;
                     hub.returning = false;
                     hub.previousIndex = hub.currentIndex;
                     hub.nextIndex = hub.currentIndex;
@@ -1494,7 +1530,7 @@ The project synthesizes neuroscience, developmental psychology, and neuromorphic
                     const from = grid[hub.currentIndex];
                     const to = grid[hub.nextIndex];
                     const t = clamp((now - hub.phaseStart) / hub.moveDuration, 0, 1);
-                    const p = easeInOut(t);
+                    const p = easeInOutStrong(t);
                     hub.x = lerp(from.x, to.x, p);
                     hub.y = lerp(from.y, to.y, p);
                     if (t >= 1) {
@@ -1577,9 +1613,13 @@ The project synthesizes neuroscience, developmental psychology, and neuromorphic
 
             function drawHub(now) {
                 const mobileHero = window.matchMedia('(max-width: 900px)').matches;
-                const moving = hub.phase === 'move';
-                const pulse = moving ? 0.985 : 0.97 + Math.sin(now * cfg.pulseSpeed) * 0.035;
-                const haloRadius = cfg.hubRadius * (moving ? 2.15 : 2.9);
+                const moving = hub.phase === 'move' || (hub.phase === 'follow' && !hub.settled);
+                const hdt = Math.min(64, now - (hub.lastDraw || now));
+                hub.lastDraw = now;
+                hub.motion += ((moving ? 1 : 0) - hub.motion) * (1 - Math.exp(-hdt / 120));
+                const m = hub.motion;
+                const pulse = lerp(0.97 + Math.sin(now * cfg.pulseSpeed) * 0.035, 0.985, m);
+                const haloRadius = cfg.hubRadius * lerp(2.9, 2.15, m);
                 const halo = ctx.createRadialGradient(hub.x, hub.y, 0, hub.x, hub.y, haloRadius);
                 halo.addColorStop(0, mobileHero ? 'rgba(10,10,9,.26)' : 'rgba(10,10,9,.10)');
                 halo.addColorStop(1, 'rgba(10,10,9,0)');
@@ -1621,7 +1661,7 @@ The project synthesizes neuroscience, developmental psychology, and neuromorphic
             });
 
             // The hub follows the mouse while it is over the hero, then returns to the grid.
-            if (!reduceMotion) {
+            if (!reduceMotion && finePointer) {
                 panel.addEventListener('pointermove', (e) => {
                     if (e.pointerType === 'touch') return;
                     const rect = canvas.getBoundingClientRect();
@@ -1630,6 +1670,8 @@ The project synthesizes neuroscience, developmental psychology, and neuromorphic
                     if (!pointer.active) {
                         pointer.active = true;
                         hub.returning = false;
+                        hub.vx = 0;
+                        hub.vy = 0;
                         for (const b of bursts) b.follow = true;
                         hub.settled = false;
                     }
