@@ -133,6 +133,8 @@
             transition: opacity .25s ease, filter .25s ease;
         }
 
+        header .nav-links a.nav-he { font-family: 'Segoe UI', Arial, sans-serif !important; font-size: 13px !important; letter-spacing: 0; }
+
         .nav-links a:hover { opacity: .45; filter: blur(.35px); }
 
         section {
@@ -441,7 +443,10 @@
             .interface-grid { padding: 105px 24px 0; }
             header { padding: 18px 24px 14px; }
             header::after { left: 24px; right: 24px; bottom: -1px; }
-            .nav-links { display: none; }
+            header { grid-template-columns: 1fr; row-gap: 4px; }
+            .nav-links { gap: 18px; flex-wrap: wrap; }
+            .nav-links a { padding: 10px 0 6px; }
+            .interface-grid { padding-top: 138px; }
             section { padding: 106px 0; }
             .hero-panel { min-height: 78vh; }
             .hero-copy { width: 100%; min-height: 78vh; padding: 34px 22px 36px 0; background: linear-gradient(180deg, rgba(251,251,248,.94) 0%, rgba(251,251,248,.86) 58%, rgba(251,251,248,.42) 100%); }
@@ -643,7 +648,7 @@
         <nav class="nav-links">
             <a href="#about">/ Manifesto</a>
             <a href="#work">/ Systems Portfolio</a>
-            <a href="lectures/">/ Talks</a>
+            <a href="lectures/" class="nav-he" lang="he" hreflang="he">/ הרצאות</a>
         </nav>
     </header>
 
