@@ -216,23 +216,38 @@
 
         .hero-title {
             font-family: "Glock Grotesk", var(--condensed);
-            font-size: clamp(40px, 6.2vw, 80px);
-            line-height: .9;
+            font-size: clamp(50px, 8vw, 104px);
+            line-height: .86;
             letter-spacing: -.055em;
             font-weight: 400;
             text-transform: uppercase;
             max-width: 760px;
-            margin: 0 0 28px;
+            margin: 0 0 30px;
         }
 
-        .hero-title::first-line { letter-spacing: -.065em; }
+        .hero-title-lead { display: block; }
+
+        .hero-title-rest {
+            display: block;
+            margin-top: clamp(14px, 1.6vw, 22px);
+            font-family: var(--condensed);
+            font-size: clamp(25px, 3.3vw, 42px);
+            font-weight: 300;
+            line-height: 1.08;
+            letter-spacing: -.012em;
+            text-transform: none;
+            max-width: 15em;
+        }
 
         .hero-tagline {
-            font-size: clamp(18px, 2.1vw, 25px);
-            font-weight: 300;
-            line-height: 1.22;
+            font-family: var(--mono);
+            font-size: 12px;
+            font-weight: 400;
+            line-height: 1.5;
+            letter-spacing: .08em;
+            text-transform: uppercase;
             max-width: 560px;
-            color: rgba(10,10,9,.82);
+            color: rgba(10,10,9,.62);
             margin-left: 0;
         }
 
@@ -638,9 +653,9 @@
             <div class="hero-panel reveal-element" id="heroPanel">
                 <canvas id="heroDotCanvas" class="hero-dot-canvas" aria-hidden="true"></canvas>
                 <div class="hero-copy" id="heroCopy">
-                    <div class="meta-label" style="margin-bottom: 20px;">Research · Technology · Design</div>
-                    <h2 class="hero-title">I build systems that test how people behave.</h2>
-                    <p class="hero-tagline">Simulators, installations, interfaces.</p>
+                    <div class="meta-label" style="margin-bottom: 24px;">Research · Technology · Design</div>
+                    <h2 class="hero-title"><span class="hero-title-lead">I build systems</span> <span class="hero-title-rest">that test how people behave.</span></h2>
+                    <p class="hero-tagline">Simulators · Installations · Interfaces</p>
                     
                     <a href="#about" class="nav-trigger">
                         <span class="meta-label">Access Profile</span>
@@ -1193,6 +1208,9 @@ The project synthesizes neuroscience, developmental psychology, and neuromorphic
             let movingLinks = [];
             let raf = null;
             let clipLeft = 0;
+            const pointer = { active: false, x: 0, y: 0 };
+            let lastFrame = 0;
+            let lastFollowEmit = 0;
 
             const cfg = {
                 cols: 19,
@@ -1341,10 +1359,11 @@ The project synthesizes neuroscience, developmental psychology, and neuromorphic
                 return chosen;
             }
 
-            function spawnBurst(startTime, originX, originY, originIndex) {
+            function spawnBurst(startTime, originX, originY, originIndex, follow) {
                 const targets = randomTargets(cfg.burstCount, originX, originY, originIndex);
                 const newBursts = targets.map((idx, i) => ({
                     idx,
+                    follow: !!follow,
                     originX,
                     originY,
                     start: startTime + i * 62,
@@ -1394,7 +1413,45 @@ The project synthesizes neuroscience, developmental psychology, and neuromorphic
                 return { alpha: link.startAlpha * (1 - p), dotScale: Math.max(0, link.startScale * (1 - p)) };
             }
 
+            function followPointer(now) {
+                const dt = Math.min(64, now - (lastFrame || now));
+                let tx, ty;
+                if (pointer.active) {
+                    tx = clamp(pointer.x, clipLeft, width * (1 - cfg.marginX));
+                    ty = clamp(pointer.y, height * cfg.marginY, height * (1 - cfg.marginY));
+                } else {
+                    tx = grid[hub.currentIndex].x;
+                    ty = grid[hub.currentIndex].y;
+                }
+                const k = 1 - Math.exp(-dt / 150);
+                hub.x += (tx - hub.x) * k;
+                hub.y += (ty - hub.y) * k;
+                hub.phase = 'follow';
+                if (now - lastFollowEmit > 3000) {
+                    spawnBurst(now, hub.x, hub.y, -1, true);
+                    lastFollowEmit = now;
+                }
+                if (!pointer.active && Math.hypot(tx - hub.x, ty - hub.y) < 0.6) {
+                    hub.x = tx;
+                    hub.y = ty;
+                    hub.returning = false;
+                    hub.previousIndex = hub.currentIndex;
+                    hub.nextIndex = hub.currentIndex;
+                    hub.phase = 'hold';
+                    hub.phaseStart = now;
+                    hub.phaseEnd = now + cfg.arrivePause;
+                    hub.emittedForStop = true;
+                    movingLinks = [];
+                }
+            }
+
             function updateHub(now) {
+                if (pointer.active || hub.returning) {
+                    followPointer(now);
+                    lastFrame = now;
+                    return;
+                }
+                lastFrame = now;
                 if (hub.phase === 'hold') {
                     if (!hub.emittedForStop && now >= hub.phaseStart + cfg.emitDelay) {
                         spawnBurst(now, hub.x, hub.y, hub.currentIndex);
@@ -1451,13 +1508,15 @@ The project synthesizes neuroscience, developmental psychology, and neuromorphic
                     const state = burstState(burst, now);
                     if (!state) continue;
                     const target = grid[burst.idx];
-                    const x = burst.originX + (target.x - burst.originX) * state.drawP;
-                    const y = burst.originY + (target.y - burst.originY) * state.drawP;
+                    const ox = burst.follow ? hub.x : burst.originX;
+                    const oy = burst.follow ? hub.y : burst.originY;
+                    const x = ox + (target.x - ox) * state.drawP;
+                    const y = oy + (target.y - oy) * state.drawP;
                     ctx.strokeStyle = 'rgba(10,10,9,1)';
                     ctx.globalAlpha = mobileHero ? (0.36 + state.alpha * 0.52) : (0.20 + state.alpha * 0.55);
                     ctx.lineWidth = mobileHero ? 1.28 : cfg.lineWidth;
                     ctx.beginPath();
-                    ctx.moveTo(burst.originX, burst.originY);
+                    ctx.moveTo(ox, oy);
                     ctx.lineTo(x, y);
                     ctx.stroke();
                     const r = cfg.baseRadius + (cfg.activeRadius - cfg.baseRadius) * state.dotScale;
@@ -1536,6 +1595,28 @@ The project synthesizes neuroscience, developmental psychology, and neuromorphic
                 if (document.hidden) cancelAnimationFrame(raf);
                 else if (!reduceMotion) raf = requestAnimationFrame(loop);
             });
+
+            // The hub follows the mouse while it is over the hero, then returns to the grid.
+            if (!reduceMotion) {
+                panel.addEventListener('pointermove', (e) => {
+                    if (e.pointerType === 'touch') return;
+                    const rect = canvas.getBoundingClientRect();
+                    pointer.x = e.clientX - rect.left;
+                    pointer.y = e.clientY - rect.top;
+                    if (!pointer.active) {
+                        pointer.active = true;
+                        hub.returning = false;
+                        for (const b of bursts) b.follow = true;
+                        lastFollowEmit = performance.now() - 2400;
+                    }
+                }, { passive: true });
+                panel.addEventListener('pointerleave', () => {
+                    if (!pointer.active) return;
+                    pointer.active = false;
+                    hub.currentIndex = nearestActiveIndex(hub.x, hub.y);
+                    hub.returning = true;
+                });
+            }
 
             resizeHeroCanvas();
             if (!reduceMotion) raf = requestAnimationFrame(loop);
