@@ -317,51 +317,38 @@
             margin-bottom: 34px !important;
         }
 
-        .chron-section {
-            --muted: rgba(10,10,9,.62);
-            --soft: #c9c9c2;
-            --line: rgba(10,10,9,.15);
-            --accent: #0a0a09;
-            --display: var(--condensed);
-            width: 100%;
-            border-top: 1px solid var(--hairline);
-            padding-top: 22px;
+        .tl { width: 100%; border-top: 1px solid var(--hairline); padding-top: 22px; }
+        .tl-label { font-family: var(--mono); font-size: 12px; font-weight: 400; text-transform: uppercase; letter-spacing: .14em; color: rgba(10,10,9,.62); margin: 0 0 36px; }
+        .tl-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px; align-items: start; }
+        .tl-ch { border-top: 2px solid var(--ink); padding-top: 14px; }
+        .tl-top { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+        .tl-top span:last-child { color: rgba(10,10,9,.62); }
+        .tl-ch h3 { font-family: var(--condensed); font-weight: 400; font-size: 40px; line-height: .95; letter-spacing: -.03em; text-transform: uppercase; margin: 26px 0 30px; min-height: 76px; }
+        .tl-ch ul { list-style: none; margin: 0; padding: 0; }
+        .tl-n { border-top: 1px solid var(--hairline); }
+        .tl-n:last-child { border-bottom: 1px solid var(--hairline); }
+        .tl-n button, .tl-row { display: grid; grid-template-columns: 104px 1fr 14px; column-gap: 12px; align-items: baseline; width: 100%; padding: 13px 0; text-align: left; }
+        .tl-n button { background: none; border: 0; margin: 0; color: inherit; font: inherit; cursor: pointer; }
+        .tl-n button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+        .tl-d { font-family: var(--mono); font-size: 11px; letter-spacing: .03em; color: rgba(10,10,9,.62); text-transform: uppercase; white-space: nowrap; }
+        .tl-r { font-family: var(--condensed); font-size: 19px; font-weight: 400; line-height: 1.2; }
+        .tl-pm { position: relative; width: 11px; height: 11px; align-self: center; opacity: .55; transition: opacity .2s; }
+        .tl-pm::before, .tl-pm::after { content: ""; position: absolute; left: 0; right: 0; top: 5px; height: 1px; background: var(--ink); transition: transform .25s cubic-bezier(.23, 1, .32, 1); }
+        .tl-pm::after { transform: rotate(90deg); }
+        .tl-n.is-open .tl-pm::after { transform: rotate(0); }
+        .tl-n button:hover .tl-pm, .tl-n.is-open .tl-pm { opacity: 1; }
+        .tl-det { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s cubic-bezier(.23, 1, .32, 1); }
+        .tl-det > div { overflow: hidden; padding-left: 116px; }
+        .tl-n.is-open .tl-det { grid-template-rows: 1fr; }
+        .tl .tl-p { font-size: 16px; font-weight: 300; color: rgba(10,10,9,.62); line-height: 1.3; margin: 0; padding-bottom: 14px; max-width: none; letter-spacing: 0; }
+        .tl-t { display: flex; flex-wrap: wrap; gap: 5px; padding-bottom: 16px; margin-top: -2px; }
+        .tl-t span { font-family: var(--mono); font-size: 10.5px; color: rgba(10,10,9,.78); border: 1px solid var(--hairline); padding: 3px 6px; }
+        @media (max-width: 900px) {
+            .tl-cols { grid-template-columns: 1fr; gap: 52px; }
+            .tl-ch h3 { min-height: 0; font-size: 34px; margin: 18px 0 22px; }
+            .tl-n button, .tl-row { grid-template-columns: 92px 1fr 14px; }
+            .tl-det > div { padding-left: 104px; }
         }
-
-        .chron-head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 8px; }
-        .chron-head h2 { font-family: var(--mono); font-size: 12px; font-weight: 400; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); margin: 0; }
-        .chron-head .hint { font-family: var(--mono); font-size: 11px; letter-spacing: .02em; color: var(--muted); }
-        .chron-scroll { overflow-x: auto; overflow-y: hidden; padding-bottom: 8px; scrollbar-width: none; }
-        .chron-scroll::-webkit-scrollbar { display: none; }
-        .chron { position: relative; padding-top: 42px; padding-bottom: 215px; padding-left: 16px; padding-right: 132px; min-width: 1060px; }
-        .chron-line { position: absolute; left: 16px; right: 132px; top: 74px; height: 1px; background: var(--line); }
-        .chron-grid { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
-        .chron-node { position: relative; display: flex; flex-direction: column; align-items: flex-start; cursor: pointer; }
-        .chron-year { font-family: var(--mono); font-size: 11px; line-height: 1.18; letter-spacing: .02em; color: var(--muted); transition: color .2s; max-width: 118px; text-transform: uppercase; }
-        .chron-node.is-open .chron-year, .chron-node:hover .chron-year { color: var(--ink); }
-        .chron-dotwrap { position: relative; height: 24px; display: flex; align-items: center; margin-top: 8px; }
-        .chron-dot { position: relative; z-index: 2; width: 9px; height: 9px; border-radius: 999px; background: var(--soft); box-shadow: 0 0 0 7px var(--bg); transition: transform .25s, background .25s; }
-        .chron-node.is-open .chron-dot, .chron-node:hover .chron-dot { transform: scale(1.42); background: var(--accent); }
-        .chron-ping { position: absolute; left: -7px; width: 23px; height: 23px; border-radius: 999px; background: var(--accent); opacity: 0; }
-        .chron-node.is-open .chron-ping { opacity: .12; animation: chron-ping 2.6s ease-out infinite; }
-        @keyframes chron-ping { 0% { transform: scale(.5); opacity: .24; } 100% { transform: scale(2.2); opacity: 0; } }
-        .chron-pop { position: absolute; top: 108px; left: 0; width: max(235px, 100%); padding-right: 14px; opacity: 0; transform: translateY(8px); transition: opacity .25s, transform .25s; pointer-events: none; }
-        .chron-node.is-open .chron-pop, .chron-node:hover .chron-pop { opacity: 1; transform: none; }
-        .chron-node.chron-present .chron-year { color: var(--ink); }
-        .chron-node.chron-present .chron-dot { transform: scale(1.42); background: var(--accent); }
-        .chron-node.chron-present .chron-ping { opacity: .12; animation: chron-ping 2.6s ease-out infinite; }
-        .chron-node.chron-present .chron-pop { opacity: 1; transform: none; }
-        .chron-node.chron-present { transform: translateX(118px); }
-        .chron-node:nth-last-child(2) .chron-pop { width: max(270px, 118%); }
-        .chron-pop .inner { border-left: 1px solid var(--accent); padding-left: 16px; }
-        .chron-date { font-family: var(--mono); font-size: 11px; line-height: 1.2; letter-spacing: .06em; color: var(--muted); margin: 0 0 8px; text-transform: uppercase; }
-        .chron-role { font-family: var(--display); font-size: 21px; font-weight: 400; line-height: 1.02; letter-spacing: -.025em; margin: 0 0 7px; }
-        .chron-place { font-size: 14px; font-weight: 300; color: var(--muted); margin: 0 0 14px; line-height: 1.18; }
-        .chron-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-        .chron-tags span { font-family: var(--mono); font-size: 11px; padding: 4px 7px; background: transparent; border: 1px solid rgba(0,0,0,.12); color: var(--ink); }
-        .chron-node:last-child .chron-pop { left: auto; right: 0; }
-        .chron-node:last-child .chron-pop .inner { border-left: 0; border-right: 1px solid var(--accent); padding-left: 0; padding-right: 16px; text-align: right; }
-        .chron-node:last-child .chron-tags { justify-content: flex-end; }
 
         .category-block { margin-bottom: 112px; }
         #hero { min-height: 0; padding-top: 104px; padding-bottom: 56px; border-bottom: 0; }
@@ -475,137 +462,6 @@
                 transform: none;
             }
 
-            /* MOBILE FIX: vertical CV trajectory */
-            .chron-head {
-                align-items: flex-start;
-            }
-
-            .chron-head .hint {
-                display: none;
-            }
-
-            .chron-scroll {
-                overflow: visible;
-                padding-bottom: 0;
-            }
-
-            .chron {
-                min-width: 0;
-                padding: 22px 0 20px;
-            }
-
-            .chron-line {
-                left: 116px;
-                right: auto;
-                top: 28px;
-                bottom: 28px;
-                width: 1px;
-                height: auto;
-            }
-
-            .chron-grid {
-                display: flex;
-                flex-direction: column;
-                gap: 24px;
-            }
-
-            .chron-node {
-                display: grid;
-                grid-template-columns: 96px 28px minmax(0, 1fr);
-                column-gap: 10px;
-                align-items: start;
-                min-height: 76px;
-            }
-
-            .chron-year {
-                grid-column: 1;
-                max-width: 96px;
-                padding-top: 2px;
-            }
-
-            .chron-dotwrap {
-                grid-column: 2;
-                height: 24px;
-                margin-top: 0;
-                justify-content: center;
-            }
-
-            .chron-pop {
-                grid-column: 3;
-                position: static;
-                width: auto;
-                padding-right: 0;
-                opacity: 0;
-                max-height: 0;
-                overflow: hidden;
-                transform: none;
-                transition: opacity .25s ease, max-height .25s ease;
-                pointer-events: none;
-            }
-
-            .chron-node.is-open .chron-pop,
-            .chron-node:hover .chron-pop,
-            .chron-node.chron-present .chron-pop {
-                opacity: 1;
-                max-height: 340px;
-                pointer-events: auto;
-            }
-
-            .chron-node.chron-present {
-                transform: none;
-            }
-
-            .chron-node:last-child .chron-pop {
-                left: auto;
-                right: auto;
-            }
-
-            .chron-node:last-child .chron-pop .inner {
-                border-left: 1px solid var(--accent);
-                border-right: 0;
-                padding-left: 16px;
-                padding-right: 0;
-                text-align: left;
-            }
-
-            .chron-node:last-child .chron-tags {
-                justify-content: flex-start;
-            }
-
-            /* MOBILE FIX: only Present pulse + align pulse to the actual dot */
-            .chron-ping,
-            .chron-node.is-open .chron-ping,
-            .chron-node:hover .chron-ping {
-                left: 50%;
-                top: 50%;
-                margin-left: -11.5px;
-                margin-top: -11.5px;
-                transform-origin: center center;
-                opacity: 0 !important;
-                animation: none !important;
-            }
-
-            .chron-node.chron-present .chron-ping,
-            .chron-node.chron-present.is-open .chron-ping,
-            .chron-node.chron-present:hover .chron-ping {
-                opacity: .12 !important;
-                animation: chron-ping 2.6s ease-out infinite !important;
-            }
-
-            /* MOBILE FIX: passive CV state only opens the scroll-active node */
-            .chron-node.chron-present .chron-pop {
-                opacity: 0;
-                max-height: 0;
-                pointer-events: none;
-            }
-
-            .chron-node.is-open .chron-pop,
-            .chron-node.chron-present.is-open .chron-pop {
-                opacity: 1;
-                max-height: 340px;
-                pointer-events: auto;
-            }
-
             /* MOBILE FIX: keep hero signal field visible */
             .hero-copy {
                 background: none;
@@ -682,95 +538,55 @@
                     <p class="about-statement"> I build physical pipelines, interactive interfaces, and installations that intercept the invisible systemic frameworks constraining us. My work exists to reveal the raw friction of how we connect, feel, and survive inside algorithmic and institutional conditions.</p>
                 </div>
 
-                <div id="chronology" class="chron-section" aria-label="Timeline">
-                    <div class="chron-head">
-                        <h2>Timeline</h2>
-                        <span class="hint">Hover node to inspect</span>
-                    </div>
-
-                    <div class="chron-scroll">
-                        <div class="chron">
-                            <div class="chron-line"></div>
-                            <div class="chron-grid">
-
-                                <div class="chron-node">
-                                    <span class="chron-year">Simulator Instructor</span>
-                                    <div class="chron-dotwrap"><span class="chron-ping"></span><span class="chron-dot"></span></div>
-                                    <div class="chron-pop"><div class="inner">
-                                        <p class="chron-date">2004 — 2007</p>
-                                        <p class="chron-role">Air Force Simulator Instructor</p>
-                                        <p class="chron-place">Israeli Air Force</p>
-                                        <div class="chron-tags"><span>systems</span><span>instruction</span><span>human factors</span></div>
-                                    </div></div>
-                                </div>
-
-                                <div class="chron-node">
-                                    <span class="chron-year">Mechanical Engineering</span>
-                                    <div class="chron-dotwrap"><span class="chron-ping"></span><span class="chron-dot"></span></div>
-                                    <div class="chron-pop"><div class="inner">
-                                        <p class="chron-date">2007 — 2011</p>
-                                        <p class="chron-role">Mechanical Engineering B.Sc.</p>
-                                        <p class="chron-place">Ben-Gurion University</p>
-                                        <div class="chron-tags"><span>mechanical engineering</span><span>systems</span><span>technical foundation</span></div>
-                                    </div></div>
-                                </div>
-
-                                <div class="chron-node">
-                                    <span class="chron-year">Ph.D. / Shock Waves</span>
-                                    <div class="chron-dotwrap"><span class="chron-ping"></span><span class="chron-dot"></span></div>
-                                    <div class="chron-pop"><div class="inner">
-                                        <p class="chron-date">2011 — 2017</p>
-                                        <p class="chron-role">Ph.D. Mechanical Engineering</p>
-                                        <p class="chron-place">Ben-Gurion University · highest honors</p>
-                                        <div class="chron-tags"><span>shock waves</span><span>JFM publications</span><span>analytical modeling</span></div>
-                                    </div></div>
-                                </div>
-
-                                <div class="chron-node">
-                                    <span class="chron-year">Postdoc + Lab Lead</span>
-                                    <div class="chron-dotwrap"><span class="chron-ping"></span><span class="chron-dot"></span></div>
-                                    <div class="chron-pop"><div class="inner">
-                                        <p class="chron-date">2020 — 2024</p>
-                                        <p class="chron-role">Postdoc &amp; Head of Research Lab</p>
-                                        <p class="chron-place">Tel Aviv University</p>
-                                        <div class="chron-tags"><span>turbulence</span><span>wind–wave coupling</span><span>PRL / PNAS publications</span><span>Alon Fellowship</span></div>
-                                    </div></div>
-                                </div>
-
-                                <div class="chron-node">
-                                    <span class="chron-year">Industrial Design</span>
-                                    <div class="chron-dotwrap"><span class="chron-ping"></span><span class="chron-dot"></span></div>
-                                    <div class="chron-pop"><div class="inner">
-                                        <p class="chron-date">2024 — 2026</p>
-                                        <p class="chron-role">M.Des. Industrial Design</p>
-                                        <p class="chron-place">Bezalel Academy</p>
-                                        <div class="chron-tags"><span>Speculative design</span><span>sensory</span><span>interactive systems</span><span>real-time feedback</span></div>
-                                    </div></div>
-                                </div>
-
-                                <div class="chron-node">
-                                    <span class="chron-year">DLX Tokyo Internship</span>
-                                    <div class="chron-dotwrap"><span class="chron-ping"></span><span class="chron-dot"></span></div>
-                                    <div class="chron-pop"><div class="inner">
-                                        <p class="chron-date">2025</p>
-                                        <p class="chron-role">DLX Design Lab Internship · Living Technologies</p>
-                                        <p class="chron-place">University of Tokyo</p>
-                                        <div class="chron-tags"><span>brain organoids</span><span>information theory</span><span>signal processing</span></div>
-                                    </div></div>
-                                </div>
-
-                                <div class="chron-node chron-present">
-                                    <span class="chron-year">Present Practice</span>
-                                    <div class="chron-dotwrap"><span class="chron-ping"></span><span class="chron-dot"></span></div>
-                                    <div class="chron-pop"><div class="inner">
-                                        <p class="chron-date">Present</p>
-                                        <p class="chron-role">Human Experience · Independent Practice</p>
-                                        <p class="chron-place">Research · Physical pipelines · interactive interfaces · installations</p>
-                                        <div class="chron-tags"><span>nonlinear dynamics</span><span>algorithmic conditions</span><span>critical design</span><span>sensing</span></div>
-                                    </div></div>
-                                </div>
-
-                            </div>
+                <div id="chronology" class="tl" aria-label="Timeline">
+                    <h2 class="tl-label">Timeline</h2>
+                    <div class="tl-cols">
+                        <div class="tl-ch">
+                            <div class="tl-top"><span>01</span><span>2004 — 2024</span></div>
+                            <h3>Engineering &amp; Research</h3>
+                            <ul>
+                                <li class="tl-n">
+                                    <button type="button" aria-expanded="false"><span class="tl-d">2004 — 2007</span><span class="tl-r">Air Force Simulator Instructor</span><span class="tl-pm" aria-hidden="true"></span></button>
+                                    <div class="tl-det"><div><p class="tl-p">Israeli Air Force</p><div class="tl-t"><span>systems</span><span>instruction</span><span>human factors</span></div></div></div>
+                                </li>
+                                <li class="tl-n">
+                                    <button type="button" aria-expanded="false"><span class="tl-d">2007 — 2011</span><span class="tl-r">Mechanical Engineering B.Sc.</span><span class="tl-pm" aria-hidden="true"></span></button>
+                                    <div class="tl-det"><div><p class="tl-p">Ben-Gurion University</p><div class="tl-t"><span>mechanical engineering</span><span>systems</span><span>technical foundation</span></div></div></div>
+                                </li>
+                                <li class="tl-n">
+                                    <button type="button" aria-expanded="false"><span class="tl-d">2011 — 2017</span><span class="tl-r">Ph.D. Mechanical Engineering</span><span class="tl-pm" aria-hidden="true"></span></button>
+                                    <div class="tl-det"><div><p class="tl-p">Ben-Gurion University · highest honors</p><div class="tl-t"><span>shock waves</span><span>JFM publications</span><span>analytical modeling</span></div></div></div>
+                                </li>
+                                <li class="tl-n">
+                                    <button type="button" aria-expanded="false"><span class="tl-d">2020 — 2024</span><span class="tl-r">Postdoc &amp; Head of Research Lab</span><span class="tl-pm" aria-hidden="true"></span></button>
+                                    <div class="tl-det"><div><p class="tl-p">Tel Aviv University</p><div class="tl-t"><span>turbulence</span><span>wind–wave coupling</span><span>PRL / PNAS publications</span><span>Alon Fellowship</span></div></div></div>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="tl-ch">
+                            <div class="tl-top"><span>02</span><span>2024 — 2026</span></div>
+                            <h3>Design</h3>
+                            <ul>
+                                <li class="tl-n">
+                                    <button type="button" aria-expanded="false"><span class="tl-d">2024 — 2026</span><span class="tl-r">M.Des. Industrial Design</span><span class="tl-pm" aria-hidden="true"></span></button>
+                                    <div class="tl-det"><div><p class="tl-p">Bezalel Academy</p><div class="tl-t"><span>speculative design</span><span>sensory</span><span>interactive systems</span><span>real-time feedback</span></div></div></div>
+                                </li>
+                                <li class="tl-n">
+                                    <button type="button" aria-expanded="false"><span class="tl-d">2025</span><span class="tl-r">DLX Design Lab Internship</span><span class="tl-pm" aria-hidden="true"></span></button>
+                                    <div class="tl-det"><div><p class="tl-p">University of Tokyo · Living Technologies</p><div class="tl-t"><span>brain organoids</span><span>information theory</span><span>signal processing</span></div></div></div>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="tl-ch">
+                            <div class="tl-top"><span>03</span><span>Present</span></div>
+                            <h3>Practice</h3>
+                            <ul>
+                                <li class="tl-n">
+                                    <button type="button" aria-expanded="false"><span class="tl-d">Present</span><span class="tl-r">Independent Practice</span><span class="tl-pm" aria-hidden="true"></span></button>
+                                    <div class="tl-det"><div><p class="tl-p">Human experience · research · physical pipelines · interactive interfaces · installations</p><div class="tl-t"><span>nonlinear dynamics</span><span>algorithmic conditions</span><span>critical design</span><span>sensing</span></div></div></div>
+                                </li>
+                                <li class="tl-n"><div class="tl-row"><span class="tl-d">Present</span><span class="tl-r">Teaching Fluid Mechanics</span></div></li>
+                            </ul>
                         </div>
                     </div>
                 </div>
@@ -1098,83 +914,34 @@ The project synthesizes neuroscience, developmental psychology, and neuromorphic
         }, { threshold: 0.12, rootMargin: "0px 0px -60px 0px" });
         revealElements.forEach(el => revealObserver.observe(el));
 
-        // 2. CHRONOLOGY MECHANICS
-        // Desktop: hover/click inspection.
-        // Mobile: passive scroll inspection.
+        // 2. TIMELINE: a line opens on hover (desktop) or tap (touch)
         (function () {
             var scope = document.getElementById('chronology');
             if (!scope) return;
-
-            var nodes = Array.prototype.slice.call(scope.querySelectorAll('.chron-node'));
-            var mobileQuery = window.matchMedia('(max-width: 900px)');
-
-            function clearOpen() {
-                nodes.forEach(function (x) { x.classList.remove('is-open'); });
-            }
-
-            function open(n) {
-                clearOpen();
-                if (n) n.classList.add('is-open');
-            }
-
-            function getMobileActiveNode() {
-                var headerOffset = 92;
-                var activationTop = headerOffset + 56;
-                var activationBottom = window.innerHeight * 0.78;
-                var best = null;
-                var bestTop = Infinity;
-
-                nodes.forEach(function (node) {
-                    var rect = node.getBoundingClientRect();
-
-                    // Close a node only after it has clearly passed the header zone.
-                    if (rect.bottom <= activationTop) return;
-
-                    // Open the next node earlier, before it reaches the top of the screen.
-                    if (rect.top >= activationBottom) return;
-
-                    if (rect.top < bestTop) {
-                        bestTop = rect.top;
-                        best = node;
-                    }
+            var nodes = Array.prototype.slice.call(scope.querySelectorAll('.tl-n')).filter(function (n) { return n.querySelector('button'); });
+            var fine = window.matchMedia('(hover: hover)');
+            var timer;
+            function set(target) {
+                nodes.forEach(function (n) {
+                    var on = n === target;
+                    n.classList.toggle('is-open', on);
+                    n.querySelector('button').setAttribute('aria-expanded', on ? 'true' : 'false');
                 });
-
-                return best;
             }
-
-            function updateMobileOpen() {
-                if (!mobileQuery.matches) return;
-                open(getMobileActiveNode());
-            }
-
-            if (mobileQuery.matches) {
-                var ticking = false;
-
-                function requestMobileUpdate() {
-                    if (ticking) return;
-                    ticking = true;
-                    window.requestAnimationFrame(function () {
-                        updateMobileOpen();
-                        ticking = false;
-                    });
-                }
-
-                window.addEventListener('scroll', requestMobileUpdate, { passive: true });
-                window.addEventListener('resize', requestMobileUpdate, { passive: true });
-                requestMobileUpdate();
-                return;
-            }
-
             nodes.forEach(function (n) {
-                n.addEventListener('mouseenter', function () { open(n); });
-                n.addEventListener('click', function () { open(n); });
-                n.addEventListener('focusin', function () { open(n); });
+                var b = n.querySelector('button');
+                n.addEventListener('mouseenter', function () {
+                    if (!fine.matches) return;
+                    clearTimeout(timer);
+                    timer = setTimeout(function () { set(n); }, 90);
+                });
+                b.addEventListener('focus', function () { if (fine.matches) set(n); });
+                b.addEventListener('click', function () {
+                    if (fine.matches) set(n);
+                    else set(n.classList.contains('is-open') ? null : n);
+                });
             });
-
-            var strip = scope.querySelector('.chron');
-            if (strip) {
-                strip.addEventListener('mouseleave', function () { clearOpen(); });
-            }
+            scope.addEventListener('mouseleave', function () { clearTimeout(timer); });
         })();
 
         // MOBILE PROJECT IMAGE COLOR ON SCROLL
