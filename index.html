@@ -1465,7 +1465,11 @@ The project synthesizes neuroscience, developmental psychology, and neuromorphic
             }
 
             let resizeTimer = null;
+            let lastViewportWidth = window.innerWidth;
             window.addEventListener('resize', () => {
+                // On phones the address bar hiding fires resize while scrolling; only a width change needs a rebuild.
+                if (!finePointer && window.innerWidth === lastViewportWidth) return;
+                lastViewportWidth = window.innerWidth;
                 clearTimeout(resizeTimer);
                 resizeTimer = setTimeout(resizeHeroCanvas, 80);
             }, { passive: true });
@@ -1498,33 +1502,42 @@ The project synthesizes neuroscience, developmental psychology, and neuromorphic
                 });
             }
 
-            // Touch: the hub follows the finger anywhere on the hero, also while the page scrolls.
+            // Touch: a tap sends the hub to that point, where it opens its lines; drags and scrolling are ignored.
             if (!reduceMotion && !finePointer) {
-                const touchFollow = (e) => {
+                let tapStart = null;
+                let releaseTimer;
+                panel.addEventListener('touchstart', (e) => {
                     const t = e.touches[0];
-                    if (!t) return;
+                    tapStart = (t && e.touches.length === 1) ? { x: t.clientX, y: t.clientY, time: performance.now() } : null;
+                }, { passive: true });
+                panel.addEventListener('touchmove', (e) => {
+                    const t = e.touches[0];
+                    if (tapStart && t && Math.hypot(t.clientX - tapStart.x, t.clientY - tapStart.y) > 10) tapStart = null;
+                }, { passive: true });
+                panel.addEventListener('touchcancel', () => { tapStart = null; }, { passive: true });
+                panel.addEventListener('touchend', (e) => {
+                    if (!tapStart || performance.now() - tapStart.time > 500) { tapStart = null; return; }
+                    if (e.target.closest && e.target.closest('a')) { tapStart = null; return; }
                     const rect = canvas.getBoundingClientRect();
-                    pointer.x = t.clientX - rect.left;
-                    pointer.y = t.clientY - rect.top;
+                    pointer.x = tapStart.x - rect.left;
+                    pointer.y = tapStart.y - rect.top;
+                    tapStart = null;
                     if (!pointer.active) {
                         pointer.active = true;
                         hub.returning = false;
                         hub.vx = 0;
                         hub.vy = 0;
                         for (const b of bursts) b.follow = true;
-                        hub.settled = false;
                     }
-                };
-                const touchRelease = () => {
-                    if (!pointer.active) return;
-                    pointer.active = false;
-                    hub.currentIndex = nearestActiveIndex(hub.x, hub.y);
-                    hub.returning = true;
-                };
-                panel.addEventListener('touchstart', touchFollow, { passive: true });
-                panel.addEventListener('touchmove', touchFollow, { passive: true });
-                panel.addEventListener('touchend', touchRelease, { passive: true });
-                panel.addEventListener('touchcancel', touchRelease, { passive: true });
+                    hub.settled = false;
+                    clearTimeout(releaseTimer);
+                    releaseTimer = setTimeout(() => {
+                        if (!pointer.active) return;
+                        pointer.active = false;
+                        hub.currentIndex = nearestActiveIndex(hub.x, hub.y);
+                        hub.returning = true;
+                    }, 3200);
+                }, { passive: true });
             }
 
             resizeHeroCanvas();
