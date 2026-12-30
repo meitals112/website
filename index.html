@@ -11,13 +11,6 @@
 
     <style>
 
-        @font-face {
-            font-family: "Glock Grotesk";
-            src: url("fonts/glockgrotesque-medium.otf") format("opentype");
-            font-weight: 400;
-            font-style: normal;
-            font-display: swap;
-        }
 
         :root {
             --bg: #fbfbf8;
@@ -104,8 +97,8 @@
 
         .meta-label {
             font-family: var(--mono);
-            font-size: 10px;
-            line-height: 1.2;
+            font-size: 12px;
+            line-height: 1.35;
             text-transform: uppercase;
             letter-spacing: .085em;
             color: var(--ink);
@@ -150,10 +143,10 @@
 
 
         .reveal-element {
-            filter: blur(18px);
+            filter: blur(6px);
             opacity: 0;
-            transform: translateY(18px);
-            transition: filter 1.9s cubic-bezier(.16, 1, .3, 1), opacity 1.9s cubic-bezier(.16, 1, .3, 1), transform 1.9s cubic-bezier(.16, 1, .3, 1);
+            transform: translateY(12px);
+            transition: filter .7s cubic-bezier(.23, 1, .32, 1), opacity .7s cubic-bezier(.23, 1, .32, 1), transform .7s cubic-bezier(.23, 1, .32, 1);
         }
 
         .reveal-element.visible { filter: blur(0); opacity: 1; transform: translateY(0); }
@@ -325,28 +318,26 @@
         }
 
         .chron-section {
-            --ink: var(--ink);
-            --muted: rgba(10,10,9,.48);
+            --muted: rgba(10,10,9,.62);
             --soft: #c9c9c2;
             --line: rgba(10,10,9,.15);
             --accent: #0a0a09;
             --display: var(--condensed);
-            --mono: var(--mono);
             width: 100%;
             border-top: 1px solid var(--hairline);
             padding-top: 22px;
         }
 
         .chron-head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 8px; }
-        .chron-head h2 { font-family: var(--mono); font-size: 10px; font-weight: 400; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); margin: 0; }
-        .chron-head .hint { font-family: var(--mono); font-size: 10px; letter-spacing: .02em; color: var(--muted); }
+        .chron-head h2 { font-family: var(--mono); font-size: 12px; font-weight: 400; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); margin: 0; }
+        .chron-head .hint { font-family: var(--mono); font-size: 11px; letter-spacing: .02em; color: var(--muted); }
         .chron-scroll { overflow-x: auto; overflow-y: hidden; padding-bottom: 8px; scrollbar-width: none; }
         .chron-scroll::-webkit-scrollbar { display: none; }
         .chron { position: relative; padding-top: 42px; padding-bottom: 215px; padding-left: 16px; padding-right: 132px; min-width: 1060px; }
         .chron-line { position: absolute; left: 16px; right: 132px; top: 74px; height: 1px; background: var(--line); }
         .chron-grid { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
         .chron-node { position: relative; display: flex; flex-direction: column; align-items: flex-start; cursor: pointer; }
-        .chron-year { font-family: var(--mono); font-size: 10px; line-height: 1.18; letter-spacing: .02em; color: var(--muted); transition: color .2s; max-width: 118px; text-transform: uppercase; }
+        .chron-year { font-family: var(--mono); font-size: 11px; line-height: 1.18; letter-spacing: .02em; color: var(--muted); transition: color .2s; max-width: 118px; text-transform: uppercase; }
         .chron-node.is-open .chron-year, .chron-node:hover .chron-year { color: var(--ink); }
         .chron-dotwrap { position: relative; height: 24px; display: flex; align-items: center; margin-top: 8px; }
         .chron-dot { position: relative; z-index: 2; width: 9px; height: 9px; border-radius: 999px; background: var(--soft); box-shadow: 0 0 0 7px var(--bg); transition: transform .25s, background .25s; }
@@ -363,24 +354,27 @@
         .chron-node.chron-present { transform: translateX(118px); }
         .chron-node:nth-last-child(2) .chron-pop { width: max(270px, 118%); }
         .chron-pop .inner { border-left: 1px solid var(--accent); padding-left: 16px; }
-        .chron-date { font-family: var(--mono); font-size: 9px; line-height: 1.2; letter-spacing: .06em; color: var(--muted); margin: 0 0 8px; text-transform: uppercase; }
+        .chron-date { font-family: var(--mono); font-size: 11px; line-height: 1.2; letter-spacing: .06em; color: var(--muted); margin: 0 0 8px; text-transform: uppercase; }
         .chron-role { font-family: var(--display); font-size: 21px; font-weight: 400; line-height: 1.02; letter-spacing: -.025em; margin: 0 0 7px; }
         .chron-place { font-size: 14px; font-weight: 300; color: var(--muted); margin: 0 0 14px; line-height: 1.18; }
         .chron-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-        .chron-tags span { font-family: var(--mono); font-size: 9px; padding: 4px 7px; background: transparent; border: 1px solid rgba(0,0,0,.12); color: var(--ink); }
+        .chron-tags span { font-family: var(--mono); font-size: 11px; padding: 4px 7px; background: transparent; border: 1px solid rgba(0,0,0,.12); color: var(--ink); }
         .chron-node:last-child .chron-pop { left: auto; right: 0; }
         .chron-node:last-child .chron-pop .inner { border-left: 0; border-right: 1px solid var(--accent); padding-left: 0; padding-right: 16px; text-align: right; }
         .chron-node:last-child .chron-tags { justify-content: flex-end; }
 
         .category-block { margin-bottom: 112px; }
-        #hero { min-height: 0; padding-bottom: 56px; }
+        #hero { min-height: 0; padding-top: 104px; padding-bottom: 56px; border-bottom: 0; }
+        .category-block:last-child .project-item:last-child { border-bottom: 0; }
+        .category-block:last-child { margin-bottom: 0; }
+        #work { padding-bottom: 96px; }
         #about { min-height: 0; padding-top: 88px; padding-bottom: 88px; justify-content: flex-start; }
         #now { padding-bottom: 72px; }
         #now .category-block { margin-bottom: 0; }
         #work { padding-top: 88px; justify-content: flex-start; }
         .category-title {
             font-family: var(--mono);
-            font-size: 11px;
+            font-size: 12px;
             font-weight: 400;
             text-transform: uppercase;
             letter-spacing: .08em;
@@ -438,7 +432,7 @@
 
         .project-meta h4 { font-size: clamp(25px, 3vw, 38px); font-weight: 400; margin-bottom: 8px; letter-spacing: -.035em; line-height: .94; text-transform: uppercase; }
         .project-content p { font-size: clamp(17px, 1.55vw, 21px); font-weight: 300; line-height: 1.28; margin-bottom: 22px; max-width: 780px; }
-        .tech-tag { font-family: var(--mono); font-size: 9px; color: rgba(10,10,9,.72); background: transparent; padding: 5px 8px; display: inline-block; margin: 4px 5px 4px 0; border: 1px solid rgba(0,0,0,.14); }
+        .tech-tag { font-family: var(--mono); font-size: 11px; color: rgba(10,10,9,.78); background: transparent; padding: 5px 8px; display: inline-block; margin: 4px 5px 4px 0; border: 1px solid rgba(0,0,0,.14); }
 
         footer { padding: 56px 0 38px; display: flex; justify-content: space-between; }
         .footer-contact { color: rgba(10,10,9,.72); text-decoration: none; font-size: 13px; letter-spacing: .045em; }
@@ -614,13 +608,14 @@
 
             /* MOBILE FIX: keep hero signal field visible */
             .hero-copy {
-                background: linear-gradient(180deg, rgba(251,251,248,.62) 0%, rgba(251,251,248,.44) 58%, rgba(251,251,248,.12) 100%);
+                background: none;
+                justify-content: flex-end;
             }
 
             .hero-dot-canvas {
                 top: 0;
                 bottom: auto;
-                height: 48%;
+                height: 38%;
                 opacity: 1;
             }
 
@@ -794,7 +789,7 @@
                         <div class="project-meta">
                             <video class="project-thumb sim-film" src="assets/ofir-simulator.mp4" poster="assets/ofir-simulator-poster.jpg" width="1280" height="720" muted loop playsinline preload="none" style="height: auto; background: #0a0a09;" aria-label="Visualization of the space station from outside, the entry into the control room, and the control room with a team around the table"></video>
                             <h4>Leadership Simulator</h4>
-                            <div class="meta-label" style="opacity: 0.5;">In development · Research, technology and experience</div>
+                            <div class="meta-label" style="opacity: 0.66;">In development · Research, technology and experience</div>
                         </div>
                         <div class="project-content">
                             <p>A simulator that tests how a team behaves in an emergency. A space-station control room becomes a training arena: 6 to 24 participants manage a developing crisis in an unfamiliar environment, where existing knowledge and procedures are not enough. Each station receives different, sometimes contradictory information. Uncertainty, time pressure and conflicting values are produced deliberately.</p>
@@ -830,7 +825,7 @@
                         <div class="project-meta">
                             <img class="project-thumb" src="assets/proxybond.png" alt="ProxyBond living neural proxy system">
                             <h4>ProxyBond</h4>
-                            <div class="meta-label" style="opacity: 0.5;">Speculative Clinical Service</div>
+                            <div class="meta-label" style="opacity: 0.66;">Speculative Clinical Service</div>
                         </div>
                         <div class="project-content">
                            <p>
@@ -857,12 +852,12 @@ The project synthesizes neuroscience, developmental psychology, and neuromorphic
                         <div class="project-meta">
                             <img class="project-thumb" src="assets/organoids-dialogue.JPG" alt="Organoids Dialogue experimental setup">
                             <h4>Organoids Dialogue</h4>
-                            <div class="meta-label" style="opacity: 0.5;">Tokyo Lab Array</div>
+                            <div class="meta-label" style="opacity: 0.66;">Tokyo Lab Array</div>
                         </div>
                         <div class="project-content">
                             <p>A living neural communication system that asks whether two brain organoids can begin to speak. Moving beyond simple correlation, the project reveals neural interaction as a layered process of noise reduction, synchrony, and temporary gating, attempting to decode the structure of emergent, directed dialogue.</p>
                             <div>
-                                <span class="tech-tag">Information theory</span><span class="tech-tag">Causal Inference</span><span class="tech-tag">Signal processing</span><span class="tech-tag">Closed-loop electrophysiology,</span><span class="tech-tag">Brain Organoids</span>
+                                <span class="tech-tag">Information Theory</span><span class="tech-tag">Causal Inference</span><span class="tech-tag">Signal Processing</span><span class="tech-tag">Closed-Loop Electrophysiology</span><span class="tech-tag">Brain Organoids</span>
                             </div>
                         </div>
                     </div>
@@ -871,7 +866,7 @@ The project synthesizes neuroscience, developmental psychology, and neuromorphic
                         <div class="project-meta">
                             <img class="project-thumb" src="assets/tinder-particle-simulation.png" alt="Tinder Particle Simulation particle field">
                             <h4>Tinder Particle Simulation</h4>
-                            <div class="meta-label" style="opacity: 0.5;">Stochastic Model</div>
+                            <div class="meta-label" style="opacity: 0.66;">Stochastic Model</div>
                         </div>
                         <div class="project-content">
                             <p>A particle simulation of dating-app culture, revealing the asymmetry, reward loops, and emotional fatigue behind algorithmic intimacy. It translates raw emotional experience into a probabilistic field, exposing how modern intimacy becomes strategy and exhaustion without removing the discomfort of the subject.</p>
@@ -889,12 +884,12 @@ The project synthesizes neuroscience, developmental psychology, and neuromorphic
                         <div class="project-meta">
                             <img class="project-thumb" src="assets/nrts-assessment-system.png" alt="NRTS Assessment System interface">
                             <h4>NRTS Assessment System</h4>
-                            <div class="meta-label" style="opacity: 0.5;">Speculative Clinic</div>
+                            <div class="meta-label" style="opacity: 0.66;">Speculative Clinic</div>
                         </div>
                         <div class="project-content">
                             <p>A speculative certification clinic where emotional neutrality becomes measurable, trainable, and printable. The system enters the contradiction between human feeling and institutional efficiency, revealing how emotional life is converted into operational risk and exposing emotional surveillance as future labor infrastructure.</p>
                             <div>
-                                <span class="tech-tag">Affective Computing</span><span class="tech-tag">Speculative design</span><span class="tech-tag">Real-time feedback</span>
+                                <span class="tech-tag">Affective Computing</span><span class="tech-tag">Speculative Design</span><span class="tech-tag">Real-Time Feedback</span>
                             </div>
                             <a class="project-link" href="https://meitals112.github.io/nrts-2026/" target="_blank" rel="noopener noreferrer">
                             LIVE SITE ↗
@@ -906,7 +901,7 @@ The project synthesizes neuroscience, developmental psychology, and neuromorphic
                         <div class="project-meta">
                             <img class="project-thumb" src="assets/i-am-here.png" alt="I AM HERE sensory installation">
                             <h4>I AM HERE</h4>
-                            <div class="meta-label" style="opacity: 0.5;">Sensory Installation</div>
+                            <div class="meta-label" style="opacity: 0.66;">Sensory Installation</div>
                         </div>
                         <div class="project-content">
                             <p>An installation where the visitor slowly disappears, exposing the fragile border between presence, perception, and social erasure. By using computer vision not for recognition but for erasure, the project reveals disappearance as a layered phenomenon: sensory, technological, psychological, and gendered. Done in collaboration with Carmi Dror.</p>
@@ -920,7 +915,7 @@ The project synthesizes neuroscience, developmental psychology, and neuromorphic
                         <div class="project-meta">
                             <img class="project-thumb" src="assets/optimal-chaos.png" alt="Optimal Chaos projected sand topography">
                             <h4>Optimal Chaos</h4>
-                            <div class="meta-label" style="opacity: 0.5;">Physical-Digital Model</div>
+                            <div class="meta-label" style="opacity: 0.66;">Physical-Digital Model</div>
                         </div>
                         <div class="project-content">
                             <p>A physical-digital model of decision-making, where sand, particles, branching paths, and distorted time expose uncertainty and regret. It reveals choice as constrained motion: a negotiation between intention, environment, and nonlinear consequences.</p>
@@ -933,12 +928,12 @@ The project synthesizes neuroscience, developmental psychology, and neuromorphic
                     <div class="project-item">
                         <div class="project-meta">
                             <h4>DVIR-TOPIA</h4>
-                            <div class="meta-label" style="opacity: 0.5;">AI Cinema</div>
+                            <div class="meta-label" style="opacity: 0.66;">AI Cinema</div>
                         </div>
                         <div class="project-content">
                             <p>A front-yard AI cinema where visitors become animated figures inside a shared fantasy scene. The project uses lightweight AI tracking to reduce the body to gesture and movement, revealing how AI tracking can become a social mirror for communal play rather than a surveillance tool.</p>
                             <div>
-                                <span class="tech-tag">PoseNet</span><span class="tech-tag">Real-time Skeletal Tracking</span><span class="tech-tag">Python</span>
+                                <span class="tech-tag">PoseNet</span><span class="tech-tag">Real-Time Skeletal Tracking</span><span class="tech-tag">Python</span>
                             </div>
                         </div>
                     </div>
@@ -952,7 +947,7 @@ The project synthesizes neuroscience, developmental psychology, and neuromorphic
                         <div class="project-meta">
                             <img class="project-thumb" src="assets/qr-taxonomy.png" alt="QR Taxonomy scent encoding system">
                             <h4>QR Taxonomy</h4>
-                            <div class="meta-label" style="opacity: 0.5;">Encoding the Invisible</div>
+                            <div class="meta-label" style="opacity: 0.66;">Encoding the Invisible</div>
                         </div>
                         <div class="project-content">
                             <p>A visual system for scent that refuses to simplify smell, making its hidden chemical-perceptual structure legible. Treating scent as a high-dimensional signal, the project builds chemical-perceptual fingerprints to expose unexpected proximities. Its uniqueness is the refusal to flatten human perception into labels, offering a way to view invisible complexity without pretending it is simple.</p>
@@ -966,7 +961,7 @@ The project synthesizes neuroscience, developmental psychology, and neuromorphic
                         <div class="project-meta">
                             <img class="project-thumb" src="assets/light-as-sound.png" alt="Light as Sound synesthetic translation system">
                             <h4>Light as Sound</h4>
-                            <div class="meta-label" style="opacity: 0.5;">Synesthetic Translation</div>
+                            <div class="meta-label" style="opacity: 0.66;">Synesthetic Translation</div>
                         </div>
                         <div class="project-content">
                             <p>A system that treats visual experience as raw data, directly converting changing light and chromatic intensity into acoustic structure. It reveals light as a dynamic waveform where brightness, color balance, and rhythm become audible behavior, using signal conversion as a deep experiential bridge between the senses rather than a mere digital effect. Done in collaboration with Carmi Dror.</p>
@@ -980,7 +975,7 @@ The project synthesizes neuroscience, developmental psychology, and neuromorphic
                         <div class="project-meta">
                             <img class="project-thumb" src="assets/kelvin-helmholtz-cup.png" alt="Kelvin-Helmholtz Cup flow instability object">
                             <h4>Kelvin-Helmholtz Cup</h4>
-                            <div class="meta-label" style="opacity: 0.5;">Thermodynamic Form</div>
+                            <div class="meta-label" style="opacity: 0.66;">Thermodynamic Form</div>
                         </div>
                         <div class="project-content">
                             <p>A coffee cup shaped by flow instability, turning passive cooling into internal circulation. The project applies fluid-dynamics thinking to an everyday object, asking how internal motion can preserve temperature rather than relying solely on insulation. By translating advanced instability physics into a simple product logic, it reveals that a familiar domestic object can behave as a designed flow field where geometry, vortices, and convection actively interact.</p>
@@ -994,7 +989,7 @@ The project synthesizes neuroscience, developmental psychology, and neuromorphic
 <div class="project-item">
                         <div class="project-meta">
                             <h4>Silver Lens</h4>
-                            <div class="meta-label" style="opacity: 0.5;">UX Cognitive System</div>
+                            <div class="meta-label" style="opacity: 0.66;">UX Cognitive System</div>
                         </div>
                         <div class="project-content">
                             <p>A camera app for older adults designed around confidence rather than features. The project addresses the tension that interfaces often punish uncertainty with feature overload. By utilizing cognitive psychology to prioritize emotional safety, it reveals that confidence itself is a crucial design material to restore user autonomy.</p>
@@ -1012,7 +1007,7 @@ The project synthesizes neuroscience, developmental psychology, and neuromorphic
                         <div class="project-meta">
                             <img class="project-thumb" src="assets/alien-invasion.png" alt="Kelvin-Helmholtz Cup flow instability object">
                             <h4>Alien Invasion</h4>
-                            <div class="meta-label" style="opacity: 0.5;">Algorithmic Logic</div>
+                            <div class="meta-label" style="opacity: 0.66;">Algorithmic Logic</div>
                         </div>
                         <div class="project-content">
                             <p>A game about indirect control: the player shapes the field, but the system chooses the path. The project reveals pathfinding as a negotiation between intention, obstacle, and prediction, making algorithmic decision-making playful and visible without explaining it abstractly.</p>
@@ -1027,7 +1022,7 @@ The project synthesizes neuroscience, developmental psychology, and neuromorphic
 <div class="project-item">
                         <div class="project-meta">
                             <h4>Bloch Oscillations</h4>
-                            <div class="meta-label" style="opacity: 0.5;">Quantum Mechanics</div>
+                            <div class="meta-label" style="opacity: 0.66;">Quantum Mechanics</div>
                         </div>
                         <div class="project-content">
                             <p>A classical mechanical system that makes quantum-like behavior visible. This research bridges classical mechanics and quantum physics through a chain of coupled pendula, revealing abstract quantum logic—such as topological phase evolution—through a physical, observable system.</p>
@@ -1041,12 +1036,12 @@ The project synthesizes neuroscience, developmental psychology, and neuromorphic
                         <div class="project-meta">
                             <img class="project-thumb" src="assets/whiteboard-mechanics.png" alt="Kelvin-Helmholtz Cup flow instability object">
                             <h4>Whiteboard Mechanics</h4>
-                            <div class="meta-label" style="opacity: 0.5;">Visual Explanation</div>
+                            <div class="meta-label" style="opacity: 0.66;">Visual Explanation</div>
                         </div>
                         <div class="project-content">
                             <p>A drawn guide that turns shock-wave theory into a clear visual narrative. It translates shock reflections and Euler-equation logic into step-by-step visual explanation, revealing the narrative structure inside equations and treating scientific explanation as structural design.</p>
                             <div>
-                                <span class="tech-tag">Scientific Communication</span><span class="tech-tag">Hand-drawn Animation</span><span class="tech-tag">Compressible-flow Theory</span>
+                                <span class="tech-tag">Scientific Communication</span><span class="tech-tag">Hand-Drawn Animation</span><span class="tech-tag">Compressible-Flow Theory</span>
                             </div>
                         </div>
                     </div>
@@ -1054,12 +1049,12 @@ The project synthesizes neuroscience, developmental psychology, and neuromorphic
                         <div class="project-meta">
                             <img class="project-thumb" src="assets/dialogue-in-turbulence.png" alt="Kelvin-Helmholtz Cup flow instability object">
                             <h4>A Dialogue in Turbulence</h4>
-                            <div class="meta-label" style="opacity: 0.5;">Wind-Wave Feedback</div>
+                            <div class="meta-label" style="opacity: 0.66;">Wind-Wave Feedback</div>
                         </div>
                         <div class="project-content">
                             <p>A study of wind and waves as a coupled feedback system, where chaotic motion becomes measurable signal. Using high-frequency sensor data, the work extracted structure from noisy measurements, revealing the organized exchange of momentum and energy inside a stochastic wind-water interface.</p>
                             <div>
-                                <span class="tech-tag">X-film Anemometry</span><span class="tech-tag">MATLAB Signal Processing</span><span class="tech-tag">Sensor-data fusion</span><span class="tech-tag">Data-driven physical inference</span>
+                                <span class="tech-tag">X-film Anemometry</span><span class="tech-tag">MATLAB Signal Processing</span><span class="tech-tag">Sensor-Data Fusion</span><span class="tech-tag">Data-Driven Physical Inference</span>
                             </div>
                         </div>
                     </div>
@@ -1068,12 +1063,12 @@ The project synthesizes neuroscience, developmental psychology, and neuromorphic
                         <div class="project-meta">
                             <img class="project-thumb" src="assets/shock-waves-nonlinear-structures.png" alt="Kelvin-Helmholtz Cup flow instability object">
                             <h4>Shock Waves & Nonlinear Structures</h4>
-                            <div class="meta-label" style="opacity: 0.5;">Supersonic Flows</div>
+                            <div class="meta-label" style="opacity: 0.66;">Supersonic Flows</div>
                         </div>
                         <div class="project-content">
                             <p>A body of research developing analytical models to track how shock structures evolve across space and time. Shock patterns can appear abrupt and unstable, but this project combines theory, experiment, and automated visual analysis to decode their dynamic nonlinear systems and topological changes.</p>
                             <div>
-                                <span class="tech-tag">Image processing</span><span class="tech-tag">Nonlinear dynamical systems</span><span class="tech-tag">Euler Equations</span><span class="tech-tag">Fluent Simulations</span>
+                                <span class="tech-tag">Image Processing</span><span class="tech-tag">Nonlinear Dynamical Systems</span><span class="tech-tag">Euler Equations</span><span class="tech-tag">Fluent Simulations</span>
                             </div>
                         </div>
                     </div>
