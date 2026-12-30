@@ -340,6 +340,7 @@
         .tl-det { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s cubic-bezier(.23, 1, .32, 1); }
         .tl-det > div { overflow: hidden; padding-left: 116px; }
         .tl-n.is-open .tl-det { grid-template-rows: 1fr; }
+        .tl-instant .tl-det { transition: none; }
         .tl .tl-p { font-size: 16px; font-weight: 300; color: rgba(10,10,9,.62); line-height: 1.3; margin: 0; padding-bottom: 14px; max-width: none; letter-spacing: 0; }
         .tl-t { display: flex; flex-wrap: wrap; gap: 5px; padding-bottom: 16px; margin-top: -2px; }
         .tl-t span { font-family: var(--mono); font-size: 10.5px; color: rgba(10,10,9,.78); border: 1px solid var(--hairline); padding: 3px 6px; }
@@ -356,7 +357,7 @@
         .category-block:last-child { margin-bottom: 0; }
         #work { padding-bottom: 96px; }
         #about { min-height: 0; padding-top: 88px; padding-bottom: 88px; justify-content: flex-start; }
-        #now { padding-bottom: 72px; }
+        #now { padding-bottom: 72px; scroll-margin-top: 0; }
         #now .category-block { margin-bottom: 0; }
         #work { padding-top: 88px; justify-content: flex-start; }
         .category-title {
@@ -465,13 +466,19 @@
             /* MOBILE FIX: keep hero signal field visible */
             .hero-copy {
                 background: none;
-                justify-content: flex-end;
+                justify-content: flex-start;
+                min-height: 0;
+                padding-bottom: 268px;
             }
 
+            .hero-panel { min-height: 0; }
+            section, #chronology { scroll-margin-top: 128px; }
+            #now { scroll-margin-top: 36px; }
+
             .hero-dot-canvas {
-                top: 0;
-                bottom: auto;
-                height: 38%;
+                top: auto;
+                bottom: 0;
+                height: 250px;
                 opacity: 1;
             }
 
@@ -503,7 +510,7 @@
         </div>
         <nav class="nav-links">
             <a href="#about">/ About</a>
-            <a href="#work">/ Work</a>
+            <a href="#now">/ Work</a>
             <a href="lectures/" hreflang="he">/ Talks</a>
         </nav>
     </header>
@@ -942,6 +949,30 @@ The project synthesizes neuroscience, developmental psychology, and neuromorphic
                 });
             });
             scope.addEventListener('mouseleave', function () { clearTimeout(timer); });
+
+            // Narrow screens: each line opens once as it scrolls into view, and stays open.
+            if (window.matchMedia('(max-width: 900px)').matches && 'IntersectionObserver' in window) {
+                var seen = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (e) {
+                        if (!e.isIntersecting) return;
+                        e.target.parentNode.classList.add('is-open');
+                        e.target.setAttribute('aria-expanded', 'true');
+                        seen.unobserve(e.target);
+                    });
+                }, { rootMargin: '0px 0px -35% 0px', threshold: 1 });
+                nodes.forEach(function (n) { seen.observe(n.querySelector('button')); });
+                // A menu jump past the timeline opens every line first, so the page does not shift mid-scroll.
+                Array.prototype.forEach.call(document.querySelectorAll('a[href="#now"], a[href="#work"]'), function (link) {
+                    link.addEventListener('click', function () {
+                        scope.classList.add('tl-instant');
+                        nodes.forEach(function (n) {
+                            n.classList.add('is-open');
+                            n.querySelector('button').setAttribute('aria-expanded', 'true');
+                        });
+                        setTimeout(function () { scope.classList.remove('tl-instant'); }, 50);
+                    });
+                });
+            }
         })();
 
         // MOBILE PROJECT IMAGE COLOR ON SCROLL
@@ -1107,13 +1138,13 @@ The project synthesizes neuroscience, developmental psychology, and neuromorphic
                 const rect = panel.getBoundingClientRect();
                 const mobileHero = window.matchMedia('(max-width: 900px)').matches;
                 width = Math.max(1, rect.width);
-                height = Math.max(1, mobileHero ? rect.height * 0.48 : rect.height);
+                height = Math.max(1, mobileHero ? 250 : rect.height);
                 canvas.width = Math.round(width * dpr);
                 canvas.height = Math.round(height * dpr);
                 canvas.style.width = width + 'px';
                 canvas.style.height = height + 'px';
-                canvas.style.top = '0px';
-                canvas.style.bottom = mobileHero ? 'auto' : '0px';
+                canvas.style.top = mobileHero ? 'auto' : '0px';
+                canvas.style.bottom = '0px';
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
                 buildGrid();
                 initHub(performance.now());
