@@ -465,7 +465,11 @@
 
             /* MOBILE FIX: keep hero signal field visible */
             .hero-copy {
-                background: linear-gradient(180deg, rgba(251,251,248,.62) 0%, rgba(251,251,248,.44) 58%, rgba(251,251,248,.12) 100%);
+                background: none;
+            }
+            /* The field runs behind the text; a soft halo in the page colour keeps the letters clear of the lines. */
+            .hero-copy .meta-label, .hero-title, .hero-tagline {
+                text-shadow: 0 0 3px var(--bg), 0 0 3px var(--bg), 0 0 6px var(--bg), 0 0 6px var(--bg), 0 0 12px var(--bg), 0 0 18px var(--bg);
             }
 
             section, #chronology { scroll-margin-top: 128px; }
@@ -480,9 +484,9 @@
 
             .hero-dot-canvas {
                 top: 0;
-                bottom: auto;
-                height: 48%;
-                opacity: 1;
+                bottom: 0;
+                height: 100%;
+                opacity: .6;
             }
 
             /* MOBILE FIX: image becomes color when project block is in view */
@@ -1141,13 +1145,13 @@ The project synthesizes neuroscience, developmental psychology, and neuromorphic
                 const rect = panel.getBoundingClientRect();
                 const mobileHero = window.matchMedia('(max-width: 900px)').matches;
                 width = Math.max(1, rect.width);
-                height = Math.max(1, mobileHero ? rect.height * 0.48 : rect.height);
+                height = Math.max(1, rect.height);
                 canvas.width = Math.round(width * dpr);
                 canvas.height = Math.round(height * dpr);
                 canvas.style.width = width + 'px';
                 canvas.style.height = height + 'px';
                 canvas.style.top = '0px';
-                canvas.style.bottom = mobileHero ? 'auto' : '0px';
+                canvas.style.bottom = '0px';
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
                 buildGrid();
                 initHub(performance.now());
@@ -1492,6 +1496,35 @@ The project synthesizes neuroscience, developmental psychology, and neuromorphic
                     hub.currentIndex = nearestActiveIndex(hub.x, hub.y);
                     hub.returning = true;
                 });
+            }
+
+            // Touch: the hub follows the finger anywhere on the hero, also while the page scrolls.
+            if (!reduceMotion && !finePointer) {
+                const touchFollow = (e) => {
+                    const t = e.touches[0];
+                    if (!t) return;
+                    const rect = canvas.getBoundingClientRect();
+                    pointer.x = t.clientX - rect.left;
+                    pointer.y = t.clientY - rect.top;
+                    if (!pointer.active) {
+                        pointer.active = true;
+                        hub.returning = false;
+                        hub.vx = 0;
+                        hub.vy = 0;
+                        for (const b of bursts) b.follow = true;
+                        hub.settled = false;
+                    }
+                };
+                const touchRelease = () => {
+                    if (!pointer.active) return;
+                    pointer.active = false;
+                    hub.currentIndex = nearestActiveIndex(hub.x, hub.y);
+                    hub.returning = true;
+                };
+                panel.addEventListener('touchstart', touchFollow, { passive: true });
+                panel.addEventListener('touchmove', touchFollow, { passive: true });
+                panel.addEventListener('touchend', touchRelease, { passive: true });
+                panel.addEventListener('touchcancel', touchRelease, { passive: true });
             }
 
             resizeHeroCanvas();
