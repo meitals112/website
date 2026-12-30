@@ -213,7 +213,14 @@
             .card .more { display: none; }
             .talk { grid-template-columns: 1fr; grid-template-areas: "head" "info" "body"; grid-template-rows: auto; padding-block: 44px 56px; }
             .info { margin-top: 28px; }
-            .info img { width: 200px; }
+            .info:has(figure) { display: grid; grid-template-columns: 128px minmax(0, 1fr); column-gap: 18px; align-items: start; }
+            .info figure { display: contents; }
+            .info img { width: 128px; grid-column: 1; grid-row: 1; }
+            .info .facts { grid-column: 2; grid-row: 1; margin-top: 0; }
+            .info .facts div { display: block; padding: 9px 0; font-size: 14px; line-height: 1.4; }
+            .info .facts dt { font-size: 12.5px; }
+            .info .facts dd { text-align: start; }
+            .info:has(figure) > .cap, .info:has(figure) > h3, .info:has(figure) > ul, .info:has(figure) > .btn, .info figure .cap { grid-column: 1 / -1; }
             .body h3 { margin-top: 32px; }
             .formats { grid-template-columns: 1fr; row-gap: 22px; }
         }
@@ -395,9 +402,9 @@
                     <figcaption class="cap">מתוך הסימולציה: כל חלקיק הוא משתמש</figcaption>
                 </figure>
                 <dl class="facts">
-                    <div><dt>פרויקט</dt><dd>סווייפ לימבו</dd></div>
-                    <div><dt>מצב</dt><dd>הרצאה חדשה</dd></div>
-                    <div><dt>כולל</dt><dd>סימולציה</dd></div>
+                    <div><dt>נושא</dt><dd>Dating Apps</dd></div>
+                    <div><dt>משך</dt><dd>כשעה</dd></div>
+                    <div><dt>כולל</dt><dd>המחשה</dd></div>
                 </dl>
                 <a class="btn" href="mailto:meitals112@gmail.com?subject=%D7%94%D7%A8%D7%A6%D7%90%D7%94%20%D7%A2%D7%9C%20%D7%A1%D7%95%D7%95%D7%99%D7%99%D7%A4%20%D7%9C%D7%99%D7%9E%D7%91%D7%95">להזמנת הרצאה</a>
             </aside>
