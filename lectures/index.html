@@ -99,7 +99,7 @@
         /* one talk: text on one side, practical details on the other */
         .talk {
             display: grid;
-            grid-template-columns: minmax(0, 1fr) 320px;
+            grid-template-columns: minmax(0, 1fr) 260px;
             grid-template-areas: "head info" "body info";
             grid-template-rows: auto 1fr;
             column-gap: 80px;
@@ -213,6 +213,7 @@
             .card .more { display: none; }
             .talk { grid-template-columns: 1fr; grid-template-areas: "head" "info" "body"; grid-template-rows: auto; padding-block: 44px 56px; }
             .info { margin-top: 28px; }
+            .info img { width: 200px; }
             .body h3 { margin-top: 32px; }
             .formats { grid-template-columns: 1fr; row-gap: 22px; }
         }
