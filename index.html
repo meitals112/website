@@ -465,20 +465,16 @@
 
             /* MOBILE FIX: keep hero signal field visible */
             .hero-copy {
-                background: none;
-                justify-content: flex-start;
-                min-height: 0;
-                padding-bottom: 268px;
+                background: linear-gradient(180deg, rgba(251,251,248,.62) 0%, rgba(251,251,248,.44) 58%, rgba(251,251,248,.12) 100%);
             }
 
-            .hero-panel { min-height: 0; }
             section, #chronology { scroll-margin-top: 128px; }
             #now { scroll-margin-top: 36px; }
 
             .hero-dot-canvas {
-                top: auto;
-                bottom: 0;
-                height: 250px;
+                top: 0;
+                bottom: auto;
+                height: 48%;
                 opacity: 1;
             }
 
@@ -1138,13 +1134,13 @@ The project synthesizes neuroscience, developmental psychology, and neuromorphic
                 const rect = panel.getBoundingClientRect();
                 const mobileHero = window.matchMedia('(max-width: 900px)').matches;
                 width = Math.max(1, rect.width);
-                height = Math.max(1, mobileHero ? 250 : rect.height);
+                height = Math.max(1, mobileHero ? rect.height * 0.48 : rect.height);
                 canvas.width = Math.round(width * dpr);
                 canvas.height = Math.round(height * dpr);
                 canvas.style.width = width + 'px';
                 canvas.style.height = height + 'px';
-                canvas.style.top = mobileHero ? 'auto' : '0px';
-                canvas.style.bottom = '0px';
+                canvas.style.top = '0px';
+                canvas.style.bottom = mobileHero ? 'auto' : '0px';
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
                 buildGrid();
                 initHub(performance.now());

@@ -43,7 +43,7 @@
             color: var(--ink);
             font-family: var(--sans);
             font-weight: 400;
-            font-size: 17px;
+            font-size: 16px;
             line-height: 1.7;
             -webkit-font-smoothing: antialiased;
             text-rendering: geometricPrecision;
@@ -80,16 +80,16 @@
 
         /* intro */
         .intro { padding-block: 80px 40px; }
-        .intro h1 { font-size: clamp(38px, 5.4vw, 68px); font-weight: 300; line-height: 1.06; letter-spacing: -.025em; margin: 16px 0 20px; }
-        .intro p { font-size: clamp(18px, 1.8vw, 21px); line-height: 1.55; max-width: 30em; color: rgba(10,10,9,.78); }
+        .intro h1 { font-size: clamp(32px, 4vw, 50px); font-weight: 300; line-height: 1.06; letter-spacing: -.025em; margin: 16px 0 20px; }
+        .intro p { font-size: 18px; line-height: 1.55; max-width: 30em; color: rgba(10,10,9,.78); }
 
         /* index of talks */
         .index { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding-bottom: 88px; }
         .card { display: block; text-decoration: none; }
         .card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #0a0a09; }
         .card .label { display: block; margin: 16px 0 8px; }
-        .card h2 { font-size: 21px; font-weight: 500; line-height: 1.25; letter-spacing: -.01em; }
-        .card p { font-size: 15.5px; line-height: 1.55; color: var(--muted); margin-top: 6px; }
+        .card h2 { font-size: 19px; font-weight: 500; line-height: 1.25; letter-spacing: -.01em; }
+        .card p { font-size: 14.5px; line-height: 1.55; color: var(--muted); margin-top: 6px; }
         .card .more { display: inline-block; margin-top: 12px; font-size: 14px; border-bottom: 1px solid var(--ink); padding-bottom: 1px; }
         @media (hover: hover) and (pointer: fine) {
             .card img { transition: opacity 200ms ease; }
@@ -112,8 +112,8 @@
         .info { grid-area: info; align-self: start; margin-top: 40px; }
 
         .head .label { display: block; margin-bottom: 14px; }
-        .talk h2 { font-size: clamp(30px, 3.8vw, 48px); font-weight: 400; line-height: 1.12; letter-spacing: -.02em; }
-        .talk .sub { font-size: clamp(18px, 1.6vw, 20px); line-height: 1.5; color: rgba(10,10,9,.78); margin-top: 12px; max-width: 30em; }
+        .talk h2 { font-size: clamp(26px, 2.9vw, 36px); font-weight: 400; line-height: 1.12; letter-spacing: -.02em; }
+        .talk .sub { font-size: 17px; line-height: 1.5; color: rgba(10,10,9,.78); margin-top: 12px; max-width: 30em; }
 
         .body h3 { font-size: 14px; font-weight: 500; color: var(--muted); margin: 40px 0 10px; }
         .body p + p { margin-top: 12px; }
@@ -154,7 +154,7 @@
         .press .tile { grid-row: 1 / -1; grid-column: 1; display: flex; align-items: center; justify-content: center; aspect-ratio: 3 / 2; border: 1px solid var(--hairline); font-size: 22px; font-weight: 500; color: var(--muted); }
         .press img { grid-column: 1; grid-row: 1 / -1; display: block; width: 100%; height: auto; border: 1px solid var(--hairline); }
         .press .src { font-size: 14px; color: var(--muted); }
-        .press .ttl { font-size: clamp(18px, 1.9vw, 22px); line-height: 1.4; }
+        .press .ttl { font-size: 18px; line-height: 1.4; }
         .press .ttl { max-width: 26em; }
         .press .go { font-size: 14px; white-space: nowrap; border-bottom: 1px solid var(--ink); justify-self: start; margin-top: 6px; }
         @media (hover: hover) and (pointer: fine) { .press a .ttl { transition: opacity 200ms ease; } .press a:hover .ttl { opacity: .65; } }
@@ -196,20 +196,20 @@
         }
 
         @media (max-width: 720px) {
-            body { font-size: 16px; }
-            .intro h1 { font-size: 30px; }
-            .intro p { font-size: 16.5px; }
-            .talk h2 { font-size: 25px; }
-            .talk .sub { font-size: 16px; }
-            .press .ttl { font-size: 16.5px; }
+            body { font-size: 15px; }
+            .intro h1 { font-size: 26px; }
+            .intro p { font-size: 15.5px; }
+            .talk h2 { font-size: 22px; }
+            .talk .sub { font-size: 15px; }
+            .press .ttl { font-size: 15.5px; }
             .bar .name { white-space: nowrap; }
             .intro { padding-block: 52px 32px; }
             .index { grid-template-columns: 1fr; gap: 0; padding-bottom: 56px; }
             .card { display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 18px; align-items: start; padding: 18px 0; border-top: 1px solid var(--hairline); }
             .card img { grid-row: 1 / span 4; aspect-ratio: 1; }
             .card .label { margin: 0 0 4px; }
-            .card h2 { font-size: 17px; }
-            .card p { font-size: 14.5px; }
+            .card h2 { font-size: 16px; }
+            .card p { font-size: 14px; }
             .card .more { display: none; }
             .talk { grid-template-columns: 1fr; grid-template-areas: "head" "info" "body"; grid-template-rows: auto; padding-block: 44px 56px; }
             .info { margin-top: 28px; }
